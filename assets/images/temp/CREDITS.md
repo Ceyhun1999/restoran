@@ -61,3 +61,13 @@
 - gallery/banquet-*.webp — CHUTTERSNAP, https://unsplash.com/photos/aEnH4hJ_Mrs
 - gallery/cake-*.webp — Will Echols, https://unsplash.com/photos/P_l1bJQpQF0
 - gallery/fire-*.webp — avansear, https://unsplash.com/photos/R1aWP4bKO7U
+
+## Светлая версия сайта
+
+Временные фото с Unsplash, заменить на фото ресторана.
+
+- temp/hero-light-*.webp — Martin Baron, https://unsplash.com/photos/Le7UM046mTI
+- booking/table-light-*.webp — Fotógrafo Samuel Cruz, https://unsplash.com/photos/HCUWYG5gCCY
+- halls/hall-2-light-*.webp — Manya Sivanandam, https://unsplash.com/photos/OdI2M2SoAQc
+- gallery/hall-light-*.webp — Daniel, https://unsplash.com/photos/8BilbJReBqc
+- halls/balcony-light-*.webp — Camille Brodard, https://unsplash.com/photos/KSXOHHDBkGY

@@ -38,12 +38,12 @@
 
 :root {
   /* Палитра бренда */
-  --milk: #fbf8f3;        /* фон сайта: тёплый белый */
-  --cream: #f7f0e4;       /* текст на фото и тёмном */
-  --ember: #211913;       /* тёмный: угли мангала, вместо чёрного */
-  --gold: #b98a4e;        /* золото эмблемы */
-  --gold-light: #dcbc86;  /* золото на тёмном фоне */
-  --ink: #2a211b;         /* основной текст на молочном */
+  --milk: #ffffff;        /* основной фон: белый */
+  --beige: #f7f0e4;       /* дополнительный фон: бежевый */
+  --gold: #b98a4e;        /* золото эмблемы: кнопки, рамки, линии */
+  --gold-light: #dcbc86;  /* светлое золото: наведение, декор */
+  --gold-deep: #85602f;   /* золото для текста и значков: читается на белом и бежевом */
+  --ink: #2a211b;         /* основной текст */
 
   --font-display: 'Prata', 'Times New Roman', serif;
   --font-text: 'Golos Text', system-ui, -apple-system, 'Segoe UI', sans-serif;
@@ -76,7 +76,7 @@ a { color: inherit; }
 a, button { -webkit-tap-highlight-color: rgb(220 188 134 / 0.2); }
 
 :focus-visible {
-  outline: 2px solid var(--gold-light);
+  outline: 2px solid var(--gold-deep);
   outline-offset: 3px;
 }
 
@@ -96,8 +96,8 @@ a, button { -webkit-tap-highlight-color: rgb(220 188 134 / 0.2); }
   left: 12px; top: 12px;
   z-index: 100;
   padding: 10px 16px;
-  background: var(--cream);
-  color: var(--ember);
+  background: var(--beige);
+  color: var(--ink);
   transform: translateY(-160%);
 }
 .skip-link:focus { transform: none; }
@@ -119,7 +119,7 @@ a, button { -webkit-tap-highlight-color: rgb(220 188 134 / 0.2); }
   touch-action: manipulation;
   transition: background-color 0.25s, color 0.25s, border-color 0.25s;
 }
-.btn--gold { position: relative; overflow: hidden; background: var(--gold); color: var(--ember); }
+.btn--gold { position: relative; overflow: hidden; background: var(--gold); color: var(--ink); }
 .btn--gold:hover { background: var(--gold-light); }
 /* Блик по золоту при наведении, тот же приём, что в прелоадере (только transform) */
 .btn--gold::after {
@@ -136,8 +136,8 @@ a, button { -webkit-tap-highlight-color: rgb(220 188 134 / 0.2); }
 @media (hover: hover) {
   .btn--gold:hover::after { transform: translateX(380%) skewX(-18deg); transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1); }
 }
-.btn--line { border-color: rgb(247 240 228 / 0.55); color: var(--cream); }
-.btn--line:hover { border-color: var(--cream); background-color: rgb(247 240 228 / 0.08); }
+.btn--line { border-color: var(--gold); background-color: rgb(255 255 255 / 0.6); color: var(--ink); }
+.btn--line:hover { border-color: var(--gold-deep); background-color: #fff; }
 
 /* ==========================================================================
    Прелоадер: эмблема собирается из своих частей (лента с сердцем, голуби, слово)
@@ -156,7 +156,7 @@ a, button { -webkit-tap-highlight-color: rgb(220 188 134 / 0.2); }
 .preloader__curtain {
   position: absolute;
   inset: 0;
-  background: var(--ember);
+  background: var(--milk);
 }
 .preloader__emblem {
   position: relative;
@@ -224,17 +224,17 @@ a, button { -webkit-tap-highlight-color: rgb(220 188 134 / 0.2); }
   position: absolute; /* без JS шапка просто уезжает вместе со страницей */
   inset: 0 0 auto;
   z-index: 50;
-  color: var(--cream);
+  color: var(--ink);
 }
 .js .site-header { position: fixed; }
 
-/* Тёмная полоса появляется при прокрутке: анимируется только opacity */
+/* Белая полоса появляется при прокрутке: анимируется только opacity */
 .site-header__bar {
   position: absolute;
   inset: 0 0 auto;
   height: var(--header-h);
-  background: rgb(33 25 19 / 0.95);
-  border-bottom: 1px solid rgb(220 188 134 / 0.2);
+  background: rgb(255 255 255 / 0.96);
+  border-bottom: 1px solid rgb(185 138 78 / 0.3);
   opacity: 0;
   transition: opacity 0.35s;
 }
@@ -269,7 +269,7 @@ a, button { -webkit-tap-highlight-color: rgb(220 188 134 / 0.2); }
 .site-header__nav a:hover,
 .site-header__address:hover {
   text-decoration: underline;
-  text-decoration-color: var(--gold-light);
+  text-decoration-color: var(--gold-deep);
 }
 
 /* Эмблема: наверху крупная и опускается ниже полосы шапки,
@@ -318,7 +318,7 @@ a, button { -webkit-tap-highlight-color: rgb(220 188 134 / 0.2); }
   height: 1.5px;
   background: currentColor;
 }
-.site-header__burger:hover { color: var(--gold-light); }
+.site-header__burger:hover { color: var(--gold-deep); }
 .burger-lines { position: relative; transform: translateY(-4px); }
 .burger-lines::before { content: ''; position: absolute; top: 8px; left: 0; }
 
@@ -343,14 +343,14 @@ a, button { -webkit-tap-highlight-color: rgb(220 188 134 / 0.2); }
   margin: 0;
   padding: 20px var(--gutter) 32px;
   border: 0;
-  background: var(--ember);
-  color: var(--cream);
+  background: var(--milk);
+  color: var(--ink);
   flex-direction: column;
   overflow-y: auto;
   overscroll-behavior: contain;
 }
 .site-menu[open] { display: flex; }
-.site-menu::backdrop { background: rgb(33 25 19 / 0.6); }
+.site-menu::backdrop { background: rgb(255 255 255 / 0.8); }
 .site-menu__top { display: flex; justify-content: space-between; align-items: flex-start; }
 .site-menu__emblem { width: 96px; height: auto; }
 .site-menu__close {
@@ -372,7 +372,7 @@ a, button { -webkit-tap-highlight-color: rgb(220 188 134 / 0.2); }
   text-decoration: none;
 }
 .site-menu__foot { display: grid; gap: 20px; margin-top: auto; }
-.site-menu__foot p { margin: 0; color: rgb(247 240 228 / 0.7); font-size: 0.9375rem; }
+.site-menu__foot p { margin: 0; color: rgb(42 33 27 / 0.72); font-size: 0.9375rem; }
 @media (min-width: 1180px) {
   .site-menu { display: none !important; }
 }
@@ -387,8 +387,8 @@ a, button { -webkit-tap-highlight-color: rgb(220 188 134 / 0.2); }
   min-height: 100vh;
   min-height: 100svh;
   overflow: clip;
-  background: var(--ember);
-  color: var(--cream);
+  background: var(--beige);
+  color: var(--ink);
 }
 @media (min-width: 1024px) {
   /* Как у референса: экран чуть ниже окна, видно начало следующего блока */
@@ -408,22 +408,18 @@ a, button { -webkit-tap-highlight-color: rgb(220 188 134 / 0.2); }
   object-position: 60% 50%;
 }
 
-/* Затемнение только для читаемости текста: слева, где текст, и сверху под шапкой */
+/* Белая дымка только для читаемости текста: слева, где текст, и сверху под шапкой */
 .hero::before {
   content: '';
   position: absolute;
   inset: 0;
   z-index: -1;
   background:
-    linear-gradient(180deg, rgb(33 25 19 / 0.6) 0, rgb(33 25 19 / 0) 200px),
-    radial-gradient(120% 90% at 62% 46%, rgb(20 14 10 / 0) 40%, rgb(20 14 10 / 0.6) 100%), /* виньетка: края темнее, взгляд в центр зала */
-    linear-gradient(90deg, rgb(33 25 19 / 0.88) 0%, rgb(33 25 19 / 0.62) 48%, rgb(33 25 19 / 0.3) 100%);
+    linear-gradient(180deg, rgb(255 255 255 / 0.82) 0, rgb(255 255 255 / 0) 200px),
+    linear-gradient(90deg, rgb(255 252 246 / 0.95) 0%, rgb(255 252 246 / 0.84) 42%, rgb(255 252 246 / 0.12) 82%);
 }
-@media (max-width: 767px) {
-  .hero::before {
-    background:
-      linear-gradient(180deg, rgb(33 25 19 / 0.75) 0%, rgb(33 25 19 / 0.45) 45%, rgb(33 25 19 / 0.88) 100%);
-  }
+@media (max-width: 1023px) {
+  .hero::before { background: linear-gradient(180deg, rgb(255 252 246 / 0.9) 0%, rgb(255 252 246 / 0.78) 45%, rgb(255 252 246 / 0.94) 100%); }
 }
 
 /* Тёплый свет, который следует за курсором по фото (как от свечи на столе). Двигает GSAP через transform */
@@ -436,8 +432,8 @@ a, button { -webkit-tap-highlight-color: rgb(220 188 134 / 0.2); }
   height: 760px;
   margin: -380px 0 0 -380px;
   border-radius: 50%;
-  background: radial-gradient(closest-side, rgb(255 190 110 / 0.3), rgb(255 190 110 / 0.1) 55%, rgb(255 190 110 / 0));
-  mix-blend-mode: screen;
+  background: radial-gradient(closest-side, rgb(255 205 130 / 0.5), rgb(255 205 130 / 0.18) 55%, rgb(255 190 110 / 0));
+  mix-blend-mode: multiply;
   opacity: 0;
   pointer-events: none;
   will-change: transform, opacity;
@@ -467,7 +463,7 @@ a, button { -webkit-tap-highlight-color: rgb(220 188 134 / 0.2); }
   margin: 0;
   font: 400 clamp(3.5rem, 9.2vw, 8.5rem)/0.98 var(--font-display);
   letter-spacing: -0.015em;
-  color: var(--cream);
+  color: var(--ink);
   text-wrap: balance;
 }
 .hero__title .line { display: block; overflow: clip; padding-bottom: 0.16em; margin-bottom: -0.16em; }
@@ -477,7 +473,7 @@ a, button { -webkit-tap-highlight-color: rgb(220 188 134 / 0.2); }
   max-width: 22ch;
   margin: clamp(16px, 2.4vh, 28px) 0 0;
   font: 400 clamp(1.375rem, 2.3vw, 2.125rem)/1.2 var(--font-display);
-  color: var(--gold-light);
+  color: var(--gold-deep);
   text-wrap: balance;
 }
 
@@ -486,7 +482,7 @@ a, button { -webkit-tap-highlight-color: rgb(220 188 134 / 0.2); }
   margin: 0 0 28px;
   font-size: clamp(1rem, 1.25vw, 1.125rem);
   line-height: 1.65;
-  color: rgb(247 240 228 / 0.86);
+  color: rgb(42 33 27 / 0.86);
 }
 
 .hero__actions {
@@ -505,7 +501,7 @@ a, button { -webkit-tap-highlight-color: rgb(220 188 134 / 0.2); }
   text-decoration-thickness: 1px;
   text-decoration-color: rgb(220 188 134 / 0.7);
 }
-.hero__link:hover { text-decoration-color: var(--gold-light); color: var(--gold-light); }
+.hero__link:hover { text-decoration-color: var(--gold-deep); color: var(--gold-deep); }
 
 @media (max-width: 639px) {
   .hero__actions { display: grid; grid-template-columns: 1fr; }
@@ -643,13 +639,14 @@ a, button { -webkit-tap-highlight-color: rgb(220 188 134 / 0.2); }
   aspect-ratio: 3 / 4;
   overflow: hidden;
   border-radius: 6px;
-  background: var(--ember);
-  color: var(--cream);
+  background: var(--beige);
+  color: var(--ink);
   text-decoration: none;
   container-type: inline-size;
   -webkit-user-drag: none;
 }
 .cat-card img {
+  clip-path: inset(0 0 5%); /* под сплошной дымкой фото не нужно: иначе оно темнеет в скруглённых углах */
   width: 100%;
   height: 100%;
   object-fit: cover;
@@ -657,12 +654,12 @@ a, button { -webkit-tap-highlight-color: rgb(220 188 134 / 0.2); }
   -webkit-user-drag: none;
   user-select: none;
 }
-/* Затемнение снизу — только под название, для читаемости */
+/* Бежевая дымка снизу — только под название, для читаемости */
 .cat-card::after {
   content: '';
   position: absolute;
   inset: 45% 0 0;
-  background: linear-gradient(180deg, rgb(33 25 19 / 0), rgb(33 25 19 / 0.55) 45%, rgb(33 25 19 / 0.92));
+  background: linear-gradient(180deg, rgb(247 240 228 / 0), rgb(247 240 228 / 0.86) 46%, rgb(247 240 228 / 1) 78%);
   pointer-events: none;
 }
 .cat-card__title {
@@ -681,18 +678,18 @@ a, button { -webkit-tap-highlight-color: rgb(220 188 134 / 0.2); }
 
 /* ==========================================================================
    Залы и балкон (по композиции блока «Наши залы» pvechera.ru)
-   Тёмный блок для ритма страницы; широкие слайды 3:2, на 1440 — 896×600 с шагом 48
+   Бежевый блок для ритма страницы; широкие слайды 3:2, на 1440 — 896×600 с шагом 48
    ========================================================================== */
 .halls {
   --cats-gap: clamp(16px, 3.4vw, 48px);
   padding: clamp(72px, 9vw, 128px) 0 clamp(72px, 10vw, 144px);
-  background: var(--ember);
-  color: var(--cream);
+  background: var(--beige);
+  color: var(--ink);
 }
-.halls .menu-cats__title { color: var(--cream); }
-.halls .menu-cats__sub { color: rgb(247 240 228 / 0.7); }
-.halls .menu-cats__arrow { color: var(--gold-light); }
-.halls .menu-cats__arrow:hover:not(:disabled) { color: var(--cream); }
+.halls .menu-cats__title { color: var(--ink); }
+.halls .menu-cats__sub { color: rgb(42 33 27 / 0.72); }
+.halls .menu-cats__arrow { color: var(--gold-deep); }
+.halls .menu-cats__arrow:hover:not(:disabled) { color: var(--ink); }
 
 .halls__item {
   flex: 0 0 86vw;
@@ -705,23 +702,27 @@ a, button { -webkit-tap-highlight-color: rgb(220 188 134 / 0.2); }
   aspect-ratio: 4 / 5;
   overflow: hidden;
   border-radius: 6px;
-  background: #2e231b;
+  background: #fff;
 }
 @media (min-width: 768px) { .hall-card { aspect-ratio: 896 / 600; } }
 .hall-card img {
+  clip-path: inset(0 0 5%);
   width: 100%;
   height: 100%;
   object-fit: cover;
   -webkit-user-drag: none;
   user-select: none;
 }
-/* Затемнение снизу под текст и кнопку */
+/* Белая дымка снизу под текст и кнопку */
 .hall-card::after {
   content: '';
   position: absolute;
   inset: 30% 0 0;
-  background: linear-gradient(180deg, rgb(33 25 19 / 0), rgb(33 25 19 / 0.6) 50%, rgb(33 25 19 / 0.94));
+  background: linear-gradient(180deg, rgb(255 255 255 / 0), rgb(255 255 255 / 0.88) 52%, #fff 80%);
   pointer-events: none;
+}
+@media (max-width: 1023px) {
+  .hall-card::after { background: linear-gradient(180deg, rgb(255 255 255 / 0), rgb(255 255 255 / 0.9) 32%, #fff 70%); }
 }
 .hall-card__body {
   position: absolute;
@@ -736,7 +737,7 @@ a, button { -webkit-tap-highlight-color: rgb(220 188 134 / 0.2); }
 .hall-card__text {
   max-width: 44ch;
   margin: 10px 0 22px;
-  color: rgb(247 240 228 / 0.82);
+  color: rgb(42 33 27 / 0.82);
   line-height: 1.55;
 }
 .hall-card .btn { min-height: 48px; }
@@ -762,7 +763,7 @@ a, button { -webkit-tap-highlight-color: rgb(220 188 134 / 0.2); }
   overflow: hidden;
   border-radius: 6px;
   aspect-ratio: 4 / 5;
-  background: var(--ember);
+  background: var(--beige);
 }
 @media (max-width: 1023px) { .about__media { aspect-ratio: 4 / 3; } }
 .about__media img {
@@ -810,7 +811,7 @@ a, button { -webkit-tap-highlight-color: rgb(220 188 134 / 0.2); }
 .about__link:hover { color: #6b4d2c; text-decoration-color: var(--ink); }
 
 /* ==========================================================================
-   Бронь столика: фото вечернего стола, слева текст и шаги, справа «карточка брони» —
+   Бронь столика: фото светлого сервированного стола, слева текст и шаги, справа «карточка брони» —
    светлая карточка с тонкой золотой рамкой и эмблемой, как печатное приглашение.
    Стили .lead-form, .field, .chip общие — ими же будет оформлена заявка на мероприятие
    ========================================================================== */
@@ -822,8 +823,8 @@ a, button { -webkit-tap-highlight-color: rgb(220 188 134 / 0.2); }
   gap: clamp(40px, 5vw, 64px);
   align-items: center;
   padding: clamp(80px, 10vw, 152px) var(--gutter);
-  background: var(--ember);
-  color: var(--cream);
+  background: var(--beige);
+  color: var(--ink);
 }
 @media (min-width: 1024px) {
   .booking {
@@ -842,12 +843,12 @@ a, button { -webkit-tap-highlight-color: rgb(220 188 134 / 0.2); }
   position: absolute;
   inset: 0;
   z-index: -1;
-  /* затемнение для читаемости: сильнее слева под текстом и снизу на мобильном */
+  /* светлая дымка для читаемости: сильнее слева под текстом и снизу на мобильном */
   background:
-    linear-gradient(90deg, rgb(26 19 14 / 0.9) 0%, rgb(26 19 14 / 0.72) 50%, rgb(26 19 14 / 0.55) 100%);
+    linear-gradient(90deg, rgb(250 245 236 / 0.95) 0%, rgb(250 245 236 / 0.82) 46%, rgb(250 245 236 / 0.3) 100%);
 }
 @media (max-width: 1023px) {
-  .booking::before { background: rgb(26 19 14 / 0.78); }
+  .booking::before { background: rgb(250 245 236 / 0.88); }
 }
 
 .booking__title {
@@ -859,7 +860,7 @@ a, button { -webkit-tap-highlight-color: rgb(220 188 134 / 0.2); }
   max-width: 32ch;
   margin: 0;
   font: 400 clamp(1.25rem, 1.7vw, 1.5rem)/1.4 var(--font-display);
-  color: var(--gold-light);
+  color: var(--gold-deep);
   text-wrap: balance;
 }
 /* Шаги брони: реальная последовательность, поэтому с номерами */
@@ -876,7 +877,7 @@ a, button { -webkit-tap-highlight-color: rgb(220 188 134 / 0.2); }
   grid-template-columns: 40px 1fr;
   align-items: center;
   gap: 16px;
-  color: rgb(247 240 228 / 0.84);
+  color: rgb(42 33 27 / 0.84);
   line-height: 1.45;
 }
 .booking__step-n {
@@ -884,10 +885,10 @@ a, button { -webkit-tap-highlight-color: rgb(220 188 134 / 0.2); }
   place-items: center;
   width: 40px;
   height: 40px;
-  border: 1px solid rgb(220 188 134 / 0.55);
+  border: 1px solid rgb(138 98 48 / 0.5);
   border-radius: 50%;
   font: 400 1.0625rem/1 var(--font-display);
-  color: var(--gold-light);
+  color: var(--gold-deep);
 }
 
 /* Карточка брони */
@@ -898,7 +899,7 @@ a, button { -webkit-tap-highlight-color: rgb(220 188 134 / 0.2); }
   background: var(--milk);
   color: var(--ink);
   color-scheme: light;
-  box-shadow: 0 40px 80px -30px rgb(0 0 0 / 0.6);
+  box-shadow: 0 30px 70px -30px rgb(110 78 38 / 0.45);
 }
 /* тонкая золотая рамка внутри карточки — как у печатного приглашения */
 .booking__card::before {
@@ -998,7 +999,7 @@ a, button { -webkit-tap-highlight-color: rgb(220 188 134 / 0.2); }
 .chip:hover > span,
 .chip--btn:hover { border-color: var(--gold); }
 .chip input:checked + span,
-.chip--btn.is-active { background: var(--ink); border-color: var(--ink); color: var(--cream); }
+.chip--btn.is-active { background: var(--gold); border-color: var(--gold); color: var(--ink); }
 .chip input:focus-visible + span { outline: 2px solid var(--gold); outline-offset: 2px; }
 .field__more { margin-top: 10px; }
 @media (max-width: 400px) {
@@ -1016,7 +1017,7 @@ a, button { -webkit-tap-highlight-color: rgb(220 188 134 / 0.2); }
   cursor: pointer;
 }
 .field > label.check { display: flex; margin-bottom: 0; color: rgb(42 33 27 / 0.72); font-size: 0.875rem; }
-.check input { flex: none; width: 20px; height: 20px; margin: 1px 0 0; accent-color: var(--ink); }
+.check input { flex: none; width: 20px; height: 20px; margin: 1px 0 0; accent-color: var(--gold-deep); }
 .check a { text-underline-offset: 3px; text-decoration-color: var(--gold); }
 .check a:hover { color: #6b4d2c; }
 
@@ -1041,7 +1042,6 @@ a, button { -webkit-tap-highlight-color: rgb(220 188 134 / 0.2); }
 .anim-pending .hero__content,
 .anim-pending .site-header__emblem { visibility: hidden; }
 
-/* Временная заглушка под следующие блоки */
 /* ==========================================================================
    Контакты: адрес крупно и Яндекс Карта до правого края экрана.
    Подложка карты чуть тонирована в тёплый цвет сайта, метка — красная капля.
@@ -1083,7 +1083,7 @@ a, button { -webkit-tap-highlight-color: rgb(220 188 134 / 0.2); }
   position: relative;
   overflow: hidden;
   height: clamp(380px, 62vw, 520px);
-  background: #241c16;
+  background: var(--beige);
 }
 .contacts__stub {
   position: absolute;
@@ -1094,17 +1094,17 @@ a, button { -webkit-tap-highlight-color: rgb(220 188 134 / 0.2); }
   gap: 12px;
   padding: 24px;
   text-align: center;
-  color: rgb(247 240 228 / 0.72);
+  color: rgb(42 33 27 / 0.72);
 }
 .contacts__stub img { width: 120px; height: auto; opacity: 0.55; }
 .contacts__stub p { margin: 0; font: 400 1.25rem/1.3 var(--font-display); }
 .contacts__retry {
   min-height: 44px;
   padding: 0 20px;
-  border: 1px solid var(--gold-light);
+  border: 1px solid var(--gold);
   border-radius: 2px;
   background: none;
-  color: var(--cream);
+  color: var(--ink);
   font: 500 0.9375rem/1 var(--font-text);
   cursor: pointer;
   touch-action: manipulation;
@@ -1115,16 +1115,8 @@ a, button { -webkit-tap-highlight-color: rgb(220 188 134 / 0.2); }
   position: absolute;
   inset: 0;
 }
-/* Тёмная карта: подложка инвертируется и уходит в тёплый коричневый, как угли мангала.
-   Фильтр только на слое подложки — красная метка и балун остаются в своих цветах */
-.map [class*="-ground-pane"] {
-  filter: invert(1) hue-rotate(180deg) sepia(0.35) saturate(0.7) brightness(0.86) contrast(0.92);
-}
-/* кнопки масштаба и копирайт Яндекса — в тон тёмной карте */
-.map [class*="-zoom__button"],
-.map [class*="-float-button"] { filter: invert(0.9) hue-rotate(180deg); }
-.map [class*="-copyright__content"] { background: rgb(36 28 22 / 0.7) !important; color: rgb(247 240 228 / 0.7) !important; }
-.map [class*="-copyright__link"] { color: var(--gold-light) !important; }
+/* Светлая карта: тёплый тон только у подложки, метка и балун остаются в своих цветах */
+.map [class*="-ground-pane"] { filter: sepia(0.28) saturate(0.82) brightness(1.02); }
 /* шторка для появления блока: видна только пока её сдвигает GSAP */
 .contacts__curtain {
   position: absolute;
@@ -1196,12 +1188,12 @@ a, button { -webkit-tap-highlight-color: rgb(220 188 134 / 0.2); }
   margin: 0;
   padding: 0;
   border: 0;
-  background: #140f0b;
-  color: var(--cream);
+  background: var(--milk);
+  color: var(--ink);
   overscroll-behavior: contain;
 }
 .lightbox[open] { display: grid; place-items: center; }
-.lightbox::backdrop { background: rgb(20 15 11 / 0.7); }
+.lightbox::backdrop { background: rgb(255 255 255 / 0.8); }
 .lightbox__figure {
   display: grid;
   justify-items: center;
@@ -1221,9 +1213,9 @@ a, button { -webkit-tap-highlight-color: rgb(220 188 134 / 0.2); }
   display: flex;
   gap: 16px;
   font-size: 0.9375rem;
-  color: rgb(247 240 228 / 0.78);
+  color: rgb(42 33 27 / 0.78);
 }
-.lightbox__count { font-variant-numeric: tabular-nums; color: rgb(247 240 228 / 0.5); }
+.lightbox__count { font-variant-numeric: tabular-nums; color: rgb(42 33 27 / 0.66); }
 .lightbox__btn {
   position: absolute;
   display: grid;
@@ -1233,11 +1225,11 @@ a, button { -webkit-tap-highlight-color: rgb(220 188 134 / 0.2); }
   padding: 0;
   border: 0;
   background: none;
-  color: var(--gold-light);
+  color: var(--gold-deep);
   cursor: pointer;
   touch-action: manipulation;
 }
-.lightbox__btn:hover { color: var(--cream); }
+.lightbox__btn:hover { color: var(--ink); }
 .lightbox__btn--close { top: 12px; right: 12px; }
 .lightbox__btn--prev,
 .lightbox__btn--next { top: 50%; translate: 0 -50%; }
@@ -1256,8 +1248,8 @@ a, button { -webkit-tap-highlight-color: rgb(220 188 134 / 0.2); }
    ========================================================================== */
 .site-footer {
   padding: clamp(56px, 7vw, 96px) var(--gutter) 0;
-  background: var(--ember);
-  color: var(--cream);
+  background: var(--beige);
+  color: var(--ink);
 }
 .site-footer a {
   color: inherit;
@@ -1265,7 +1257,7 @@ a, button { -webkit-tap-highlight-color: rgb(220 188 134 / 0.2); }
   text-underline-offset: 6px;
   text-decoration-thickness: 1px;
 }
-.site-footer a:hover { text-decoration: underline; text-decoration-color: var(--gold-light); }
+.site-footer a:hover { text-decoration: underline; text-decoration-color: var(--gold-deep); }
 .site-footer :where(p) { margin: 0; }
 .site-footer__main {
   display: grid;
@@ -1277,7 +1269,7 @@ a, button { -webkit-tap-highlight-color: rgb(220 188 134 / 0.2); }
 .site-footer__label {
   margin-top: 22px;
   font-size: 0.875rem;
-  color: var(--gold-light);
+  color: var(--gold-deep);
 }
 .site-footer__label:first-child { margin-top: 0; }
 .site-footer__value {
@@ -1290,9 +1282,9 @@ a, button { -webkit-tap-highlight-color: rgb(220 188 134 / 0.2); }
   max-width: 30ch;
   font-size: 0.9375rem;
   line-height: 1.5;
-  color: rgb(247 240 228 / 0.72);
+  color: rgb(42 33 27 / 0.72);
 }
-.site-footer__note a { color: rgb(247 240 228 / 0.86); }
+.site-footer__note a { color: rgb(42 33 27 / 0.86); }
 .site-footer__social {
   display: flex;
   gap: 10px;
@@ -1305,12 +1297,12 @@ a, button { -webkit-tap-highlight-color: rgb(220 188 134 / 0.2); }
   place-items: center;
   width: 44px;
   height: 44px;
-  border: 1px solid rgb(220 188 134 / 0.4);
+  border: 1px solid rgb(138 98 48 / 0.4);
   border-radius: 50%;
-  color: var(--gold-light);
+  color: var(--gold-deep);
   transition: border-color 0.25s, color 0.25s;
 }
-.site-footer__social a:hover { border-color: var(--gold-light); color: var(--cream); }
+.site-footer__social a:hover { border-color: var(--gold-deep); color: var(--ink); }
 .site-footer__emblem { display: block; order: -1; }
 .site-footer__emblem img { display: block; width: clamp(160px, 16vw, 220px); height: auto; }
 @media (min-width: 900px) {
@@ -1338,9 +1330,9 @@ a, button { -webkit-tap-highlight-color: rgb(220 188 134 / 0.2); }
   align-items: center;
   min-height: 44px;
   font-size: 0.9375rem;
-  color: rgb(247 240 228 / 0.82);
+  color: rgb(42 33 27 / 0.82);
 }
-.site-footer__nav a:hover { color: var(--cream); }
+.site-footer__nav a:hover { color: var(--ink); }
 .site-footer__bottom {
   display: grid;
   grid-template-columns: 1fr auto 1fr;
@@ -1348,14 +1340,14 @@ a, button { -webkit-tap-highlight-color: rgb(220 188 134 / 0.2); }
   gap: 4px 24px;
   margin-top: clamp(20px, 3vw, 36px);
   padding: 12px 0 14px;
-  border-top: 1px solid rgb(247 240 228 / 0.12);
+  border-top: 1px solid rgb(42 33 27 / 0.12);
   font-size: 0.875rem;
-  color: rgb(247 240 228 / 0.6);
+  color: rgb(42 33 27 / 0.68);
 }
 .site-footer__bottom > :nth-child(2) { justify-self: center; }
 .site-footer__bottom > :last-child { justify-self: end; }
 .site-footer__bottom a { display: inline-flex; align-items: center; min-height: 44px; }
-.site-footer__dev { color: var(--gold-light) !important; }
+.site-footer__dev { color: var(--gold-deep) !important; }
 @media (max-width: 767.98px) {
   .site-footer__bottom { grid-template-columns: 1fr; justify-items: center; text-align: center; padding-top: 16px; }
   .site-footer__bottom > * { justify-self: center !important; }
@@ -1370,7 +1362,7 @@ a, button { -webkit-tap-highlight-color: rgb(220 188 134 / 0.2); }
   width: 40px;
   height: 40px;
   margin: -20px 0 0 -20px;
-  border: 1px solid var(--gold-light);
+  border: 1px solid var(--gold);
   border-radius: 50%;
   background: rgb(220 188 134 / 0);
   opacity: 0;

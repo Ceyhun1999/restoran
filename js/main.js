@@ -201,7 +201,7 @@
 
   /* ------------------------------------------------------------------
      Прелоадер: лента с сердцем разворачивается из центра, слетаются голуби,
-     проявляется «Ресторан», по золоту проходит блик. Затем темнота рассеивается,
+     проявляется «Ресторан», по золоту проходит блик. Затем белая шторка рассеивается,
      а эмблема перелетает на своё место в шапке. Только transform и opacity.
      ------------------------------------------------------------------ */
   function runPreloader() {
@@ -273,12 +273,12 @@
         emblem.classList.add('is-static');
         emblem.style.setProperty('--emblem-compact', compactScale());
       }
+      reveal(); // сначала снять скрытие из CSS: иначе GSAP запомнит visibility: hidden как конечное состояние
       gsap.from('.hero__content, [data-emblem]', { autoAlpha: 0, duration: 0.2 });
-      reveal();
       return function () { if (emblem) emblem.classList.remove('is-static'); };
     }
 
-    // При прелоадере таймлайн ждёт на паузе и стартует в момент, когда темнота рассеивается
+    // При прелоадере таймлайн ждёт на паузе и стартует в момент, когда белая шторка рассеивается
     var tl = gsap.timeline({ defaults: { ease: 'expo.out' }, paused: preloading });
     tl.from('[data-hero-media] img', { scale: 1.1, duration: 2.4 }, 0)
       .from('.hero__title .line__in', { yPercent: 108, duration: 1.4, stagger: 0.12 }, 0.15)
