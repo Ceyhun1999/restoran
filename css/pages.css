@@ -1,0 +1,356 @@
+/* Внутренние страницы: О ресторане, Фотогалерея, Контакты.
+   Токены, шапка, кнопки, подвал и просмотр фото — в styles.css. */
+
+/* ---------- Общее ---------- */
+/* Шапка сразу белая, эмблема уже в размере полосы: первый экран занимает содержание страницы */
+.inner .site-header__bar { opacity: 1; background: var(--milk); -webkit-backdrop-filter: none; backdrop-filter: none; } /* непрозрачная: текст страницы не просвечивает */
+.inner .site-header__emblem { width: 80px; margin-top: 14px; }
+.inner main { padding-top: var(--header-h); }
+
+.page-title {
+  margin: 0;
+  font: 400 clamp(2.75rem, 7vw, 6rem)/1.04 var(--font-display);
+  letter-spacing: -0.015em;
+}
+.section-title {
+  margin: 0;
+  font: 400 clamp(2rem, 3.4vw, 3rem)/1.12 var(--font-display);
+  text-wrap: balance;
+}
+
+/* Завершение страницы: одно действие и один путь дальше */
+.page-end {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px 48px;
+  padding: clamp(48px, 6vw, 88px) var(--gutter);
+}
+.page-end__title { margin: 0; text-wrap: balance; font: 400 clamp(1.75rem, 3vw, 2.625rem)/1.15 var(--font-display); }
+.page-end__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 32px; }
+
+/* ---------- О ресторане ---------- */
+.story__head {
+  display: grid;
+  gap: 20px;
+  padding: clamp(40px, 6vw, 88px) var(--gutter) clamp(32px, 4vw, 56px);
+}
+.story__lead {
+  max-width: 30ch;
+  margin: 0;
+  font: 400 clamp(1.25rem, 1.9vw, 1.75rem)/1.35 var(--font-display);
+  color: var(--gold-deep);
+}
+@media (min-width: 1024px) {
+  .story__head { grid-template-columns: 1fr auto; align-items: end; column-gap: 64px; }
+}
+.story__photo { margin: 0; overflow: hidden; background: var(--beige); }
+.story__photo img { width: 100%; height: clamp(260px, 49vw, 720px); object-fit: cover; object-position: 50% 30%; }
+
+/* Кухня: вместо карточек — разговорный список крупным шрифтом */
+.kitchen { padding: clamp(64px, 8vw, 120px) var(--gutter); background: var(--beige); }
+.kitchen__list { display: grid; gap: clamp(24px, 2.6vw, 36px); margin: clamp(32px, 4vw, 56px) 0 clamp(32px, 4vw, 52px); }
+.kitchen__row { display: grid; gap: 6px; }
+.kitchen__row dt { color: var(--gold-deep); font-weight: 500; }
+.kitchen__row dd {
+  max-width: 34ch;
+  margin: 0;
+  font: 400 clamp(1.375rem, 2.3vw, 2rem)/1.3 var(--font-display);
+  text-wrap: pretty;
+}
+@media (min-width: 768px) {
+  .kitchen__row { grid-template-columns: minmax(180px, 5fr) 12fr; align-items: baseline; column-gap: 32px; }
+  .kitchen__link { margin-left: calc((100% - 32px) * 5 / 17 + 32px); }
+}
+
+/* Залы: два кадра разного формата со сдвигом, текст рядом с высоким */
+.rooms {
+  display: grid;
+  gap: 32px;
+  padding: clamp(64px, 8vw, 120px) var(--gutter) clamp(24px, 3vw, 40px);
+}
+.rooms__text > p { max-width: 50ch; margin: 18px 0 0; color: rgb(42 33 27 / 0.78); font-size: 1.0625rem; line-height: 1.7; }
+.rooms__photo { margin: 0; overflow: hidden; border-radius: 4px; background: var(--beige); }
+.rooms__photo img { width: 100%; height: 100%; object-fit: cover; }
+.rooms__photo--tall { width: 70%; justify-self: end; aspect-ratio: 3 / 4; }
+.rooms__photo--wide { aspect-ratio: 4 / 3; }
+@media (min-width: 1024px) {
+  .rooms { grid-template-columns: 7fr 5fr; grid-template-rows: auto 1fr; column-gap: clamp(40px, 6vw, 96px); row-gap: clamp(40px, 5vw, 72px); }
+  .rooms__text { grid-area: 1 / 1; }
+  .rooms__photo--tall { grid-area: 1 / 2 / span 2; width: 100%; align-self: start; }
+  .rooms__photo--wide { grid-area: 2 / 1; margin-left: calc(var(--gutter) * -1); border-radius: 0 4px 4px 0; }
+}
+
+/* ---------- Залы и балкон: у каждой зоны своя раскладка фото ---------- */
+.zones__head { display: grid; gap: 20px; padding: clamp(40px, 6vw, 88px) var(--gutter) clamp(32px, 4vw, 56px); }
+.zone { scroll-margin-top: 0; }
+.zone figure { margin: 0; overflow: hidden; background: var(--beige); }
+.zone img { width: 100%; height: 100%; object-fit: cover; }
+.zone__text { padding: clamp(32px, 4vw, 56px) var(--gutter); }
+.zone__text p { max-width: 46ch; margin: 18px 0 28px; color: rgb(42 33 27 / 0.78); font-size: 1.0625rem; line-height: 1.7; }
+.zone__wide, .zone__side { aspect-ratio: 3 / 2; }
+.zone--second { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding-bottom: clamp(48px, 7vw, 104px); background: var(--beige); }
+.zone--second .zone__text, .zone--second .zone__wide { grid-column: 1 / -1; }
+.zone--second .zone__text { padding-top: clamp(56px, 7vw, 104px); }
+.zone__tall { aspect-ratio: 3 / 4; }
+.zone--second .zone__tall { margin-left: var(--gutter); }
+.zone--second .zone__tall--low { margin: 0 var(--gutter) 0 0; }
+.zone--balcony { padding-top: clamp(48px, 7vw, 104px); }
+@media (min-width: 1024px) {
+  .zones__head { grid-template-columns: 1fr auto; align-items: end; column-gap: 64px; }
+  /* первый зал: панорама во всю ширину, под ней текст и второй ракурс до края экрана */
+  .zone--first { display: grid; grid-template-columns: 1fr 1fr; }
+  .zone--first .zone__wide { grid-column: 1 / -1; aspect-ratio: auto; height: clamp(420px, 50vw, 760px); }
+  .zone--first .zone__wide img { object-position: 50% 0; } /* панно с эмблемой целиком */
+  .zone--first .zone__text { align-self: center; padding-right: clamp(40px, 5vw, 88px); }
+  .zone--first .zone__side { aspect-ratio: 4 / 3; }
+  .zone--first { padding-bottom: clamp(72px, 8vw, 120px); }
+  /* второй зал: высокий кадр бара держит обе строки, рядом текст со столом, ниже общий вид */
+  .zone--second { grid-template-columns: 36fr 40fr 24fr; column-gap: clamp(32px, 4vw, 64px); row-gap: clamp(32px, 4vw, 64px); padding: clamp(72px, 8vw, 120px) var(--gutter); }
+  .zone--second .zone__text { grid-area: 1 / 2; align-self: center; padding: 0; }
+  .zone--second .zone__tall, .zone--second .zone__tall--low { margin: 0; border-radius: 4px; }
+  .zone--second .zone__tall { grid-area: 1 / 1 / span 2; aspect-ratio: auto; height: 0; min-height: 100%; }
+  .zone--second .zone__tall--low { grid-area: 1 / 3; aspect-ratio: 3 / 4; height: auto; min-height: 0; }
+  .zone--second .zone__wide { grid-area: 2 / 2 / auto / span 2; border-radius: 4px; }
+  /* балкон: фото от левого края, текст прижат к низу кадра */
+  .zone--balcony { display: grid; grid-template-columns: 58fr 42fr; padding-top: clamp(72px, 8vw, 120px); }
+  .zone--balcony .zone__text { align-self: end; padding: 0 var(--gutter) 0 clamp(40px, 5vw, 88px); }
+  .zone--balcony .btn { margin-bottom: 4px; }
+}
+
+/* ---------- Фотогалерея ---------- */
+.albums__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px 48px;
+  padding: clamp(40px, 5vw, 72px) var(--gutter) clamp(28px, 3vw, 44px);
+}
+.albums__nav { display: flex; flex-wrap: wrap; gap: 0 28px; }
+.album { padding: 0 var(--gutter) clamp(48px, 6vw, 88px); }
+.album .section-title { margin-bottom: clamp(18px, 2vw, 28px); }
+.album__grid { display: grid; grid-template-columns: 1fr 1fr; grid-auto-flow: dense; gap: clamp(8px, 1.2vw, 18px); }
+.album__photo {
+  position: relative;
+  display: block;
+  min-width: 0;
+  aspect-ratio: 3 / 4;
+  padding: 0;
+  border: 0;
+  border-radius: 2px;
+  overflow: hidden;
+  background: var(--beige);
+  cursor: zoom-in;
+  touch-action: manipulation;
+}
+.album__photo img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1); }
+@media (hover: hover) { .album__photo:hover img { transform: scale(1.04); } }
+.album__photo:focus-visible { outline: 2px solid var(--gold-deep); outline-offset: 3px; }
+.album__photo--wide,
+.album__photo--main { grid-column: span 2; aspect-ratio: 3 / 2; }
+@media (min-width: 768px) {
+  .album__grid { grid-template-columns: repeat(12, 1fr); grid-auto-flow: row; }
+  /* высоту ряда задаёт широкий кадр, соседний подстраивается */
+  .album__photo--tall, .album__photo--side { grid-column: span 4; aspect-ratio: auto; height: 0; min-height: 100%; }
+  .album__photo--wide { grid-column: span 8; }
+  .album__photo--side { grid-column: span 5; }
+  .album__photo--main { grid-column: span 7; }
+  /* сервировка: слева два кадра друг под другом, справа один высокий */
+  .album--c .album__photo--wide { grid-area: 1 / 1 / auto / span 7; }
+  .album--c .album__photo--side { grid-area: 2 / 1 / auto / span 7; height: auto; min-height: 0; aspect-ratio: 3 / 2; }
+  .album--c .album__photo--tall { grid-area: 1 / 8 / span 2 / span 5; }
+}
+
+/* ---------- Контакты: экран пополам ---------- */
+.reach { display: grid; }
+.reach__text { padding: clamp(36px, 4vw, 64px) var(--gutter) clamp(36px, 4vw, 64px); }
+.reach .page-title { font-size: clamp(2.75rem, 5vw, 4.5rem); }
+.reach__list { display: grid; gap: 28px 40px; margin: clamp(28px, 3vw, 44px) 0 0; }
+.reach__item dt { color: var(--gold-deep); font-size: 0.9375rem; }
+.reach__item dd { margin: 4px 0 0; color: rgb(42 33 27 / 0.78); }
+.reach__item dd.reach__big { font: 400 clamp(1.5rem, 2vw, 1.875rem)/1.25 var(--font-display); color: var(--ink); }
+.reach__item a { display: inline-block; padding: 4px 0; text-decoration-color: var(--gold); text-decoration-thickness: 1px; text-underline-offset: 6px; }
+.reach__item a + a { margin-left: 20px; }
+.reach__item dd.reach__hours { font: 400 clamp(1.25rem, 1.6vw, 1.5rem)/1.35 var(--font-display); color: var(--ink); white-space: nowrap; }
+.reach__hours span { display: inline-block; min-width: 3.4em; }
+.reach__big a { white-space: nowrap; text-decoration: none; }
+.reach__item a:hover { color: var(--gold-deep); }
+.reach__route { margin-top: clamp(28px, 3vw, 40px); }
+.reach__subtitle { margin: 0 0 12px; font: 400 1.25rem/1.3 var(--font-display); }
+.reach__route ul { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.reach__route .btn { min-height: 48px; padding: 0 18px; }
+.reach__book { margin-top: 24px; }
+.reach__map.contacts__map { height: min(70svh, 520px); }
+@media (min-width: 560px) {
+  .reach__list { grid-template-columns: auto auto; justify-content: start; }
+  .reach__item--full { grid-column: 1 / -1; }
+}
+@media (min-width: 1024px) {
+  .reach { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); min-height: calc(100svh - var(--header-h)); }
+  .reach__text { align-self: center; padding-right: clamp(32px, 4vw, 64px); }
+  .reach__map.contacts__map { height: 100%; min-height: 560px; }
+}
+
+/* ---------- Политика конфиденциальности: вопрос слева, ответ справа ---------- */
+.policy { padding: clamp(40px, 5vw, 72px) var(--gutter) clamp(56px, 7vw, 104px); }
+.policy__head { margin-bottom: clamp(36px, 5vw, 72px); }
+.policy__head p { margin: 16px 0 0; color: rgb(42 33 27 / 0.72); }
+.policy__title { font-size: clamp(min(8.2vw, 1.875rem), 5vw, 4rem); line-height: 1.1; text-wrap: balance; }
+.policy__part { display: grid; gap: 10px; margin-top: clamp(32px, 3.6vw, 48px); }
+.policy__part h2 { margin: 0; font: 400 clamp(1.375rem, 1.9vw, 1.625rem)/1.25 var(--font-display); text-wrap: balance; }
+.policy__part div { max-width: 64ch; font-size: 1.0625rem; line-height: 1.7; }
+.policy__part p, .policy__part ul { margin: 0 0 12px; }
+.policy__part ul { padding-left: 1.2em; }
+.policy__part li::marker { color: var(--gold); }
+.policy__part a { text-decoration-color: var(--gold); text-underline-offset: 4px; overflow-wrap: anywhere; }
+.policy__part a:hover { color: var(--gold-deep); }
+@media (min-width: 900px) {
+  .policy__part { grid-template-columns: minmax(220px, 4fr) 8fr; column-gap: 48px; }
+  .policy__part h2 { line-height: 1.12; }
+}
+
+/* ---------- Меню: слева разделы, справа карточки блюд; вино и крепкий алкоголь — списком ---------- */
+.menu-page__head { padding: clamp(36px, 5vw, 72px) var(--gutter) clamp(24px, 3vw, 44px); }
+.menu-page__lead { margin: 14px 0 0; font: 400 clamp(1.125rem, 1.6vw, 1.5rem)/1.35 var(--font-display); color: var(--gold-deep); }
+
+.menu-view { display: flex; gap: 28px; margin-top: clamp(14px, 1.6vw, 22px); }
+.menu-view a { display: inline-flex; align-items: center; min-height: 44px; color: rgb(42 33 27 / 0.72); text-decoration: none; text-underline-offset: 7px; }
+.menu-view a:hover { color: var(--ink); }
+.menu-view a[aria-current] { color: var(--ink); font-weight: 500; text-decoration: underline 2px var(--gold); }
+
+/* Телефон и планшет: лента разделов прилипает под шапкой */
+.menu-page__nav { position: sticky; top: var(--header-h); z-index: 20; background: var(--milk); border-bottom: 1px solid rgb(185 138 78 / 0.3); }
+.menu-page__nav ul {
+  position: relative;
+  display: flex;
+  gap: 22px;
+  margin: 0;
+  padding: 0 var(--gutter);
+  list-style: none;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+}
+.menu-page__nav ul::-webkit-scrollbar { display: none; }
+.menu-page__nav a {
+  display: flex;
+  align-items: center;
+  min-height: 48px;
+  color: rgb(42 33 27 / 0.72);
+  font-size: 0.9375rem;
+  white-space: nowrap;
+  text-decoration: none;
+  text-underline-offset: 7px;
+  text-decoration-thickness: 1px;
+}
+.menu-page__nav a:hover { color: var(--ink); }
+.menu-page__nav a[aria-current] { color: var(--ink); font-weight: 500; text-decoration: underline; text-decoration-color: var(--gold); text-decoration-thickness: 2px; }
+
+.menu-page__list { padding: 0 var(--gutter); }
+.dishes { padding-top: clamp(36px, 4vw, 56px); scroll-margin-top: 40px; }
+.dishes__title { margin: 0; font: 400 clamp(1.875rem, 3vw, 2.625rem)/1.12 var(--font-display); text-wrap: balance; }
+.dishes__note { margin: 8px 0 0; color: rgb(42 33 27 / 0.72); font-size: 0.9375rem; }
+.dishes__group { margin-top: clamp(18px, 2vw, 26px); }
+.dishes__sub { margin: 0 0 4px; font: 400 1.25rem/1.3 var(--font-display); color: var(--gold-deep); break-after: avoid; }
+.dishes__list { margin: 0; padding: 0; list-style: none; }
+
+.dish {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: 20px;
+  align-items: baseline;
+  padding: 11px 0;
+  break-inside: avoid;
+}
+.dish p { margin: 0; }
+.dish__name { font-size: 1.0625rem; font-weight: 500; line-height: 1.35; overflow-wrap: break-word; }
+.dish__note { max-width: 52ch; padding-top: 3px; color: rgb(42 33 27 / 0.68); font-size: 0.9375rem; line-height: 1.45; text-wrap: pretty; }
+.dish__option { display: grid; grid-template-columns: auto 4.6em; column-gap: 12px; align-items: baseline; text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.dish__size { color: rgb(42 33 27 / 0.68); font-size: 0.875rem; }
+.dish__price { font-size: 1.0625rem; font-weight: 500; }
+@media (max-width: 479.98px) {
+  /* узкий экран: порция под ценой, чтобы названию хватало места */
+  .dish__option { grid-template-columns: auto; }
+  .dish__price { order: -1; }
+  /* два объёма: каждый в одну строку */
+  .dish__option:not(:only-child) { grid-template-columns: auto auto; justify-content: end; column-gap: 10px; }
+  .dish__option:not(:only-child) .dish__price { order: 0; min-width: 4em; }
+}
+
+@media (min-width: 1024px) {
+  .menu-page { display: grid; grid-template-columns: 250px minmax(0, 1fr); column-gap: clamp(40px, 5vw, 88px); padding: 0 var(--gutter); }
+  .menu-page__head { grid-column: 1 / -1; padding-inline: 0; }
+  .menu-page__nav {
+    top: calc(var(--header-h) + 16px);
+    align-self: start;
+    max-height: calc(100vh - var(--header-h) - 32px);
+    max-height: calc(100svh - var(--header-h) - 32px);
+    border: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+  }
+  .menu-page__nav ul { display: block; padding: 0; overflow: visible; }
+  .menu-page__nav a { min-height: clamp(30px, 4.3svh, 38px); }
+  .menu-page__list { padding: 0; }
+  .dishes { scroll-margin-top: 0; }
+  .dishes:first-of-type { padding-top: 0; }
+}
+/* Телефон и планшет, список: линия отделяет позицию от позиции, раздел начинается с большого отступа */
+@media (max-width: 1279.98px) {
+  .dishes__list .dish { padding: 16px 0; border-bottom: 1px solid rgb(42 33 27 / 0.13); }
+  .dishes__list .dish:last-child { border-bottom: 0; }
+  .dishes__list .dish__name { font-weight: 600; }
+  .dishes__list .dish__note { padding-top: 5px; line-height: 1.5; }
+  .dishes__group + .dishes__group { margin-top: 36px; }
+}
+@media (max-width: 767.98px) {
+  .dishes { padding-top: 48px; }
+  .dishes + .dishes { margin-top: 24px; }
+  .dishes__title { font-size: clamp(1.75rem, 9vw, 2.125rem); }
+  .dishes__sub { font-size: 1.375rem; }
+  .dishes__list .dish { column-gap: 28px; }
+}
+/* Карточки блюд: телефон — фото слева, текст справа; шире — фото сверху.
+   Без рамок и теней: держится на самом фото. Если фото не загрузилось, видна эмблема */
+.dishes__cards { display: grid; gap: 20px; margin: 14px 0 0; padding: 0; list-style: none; }
+.dish-card { display: grid; grid-template-columns: 116px minmax(0, 1fr); gap: 16px; align-items: start; }
+.dish-card p { margin: 0; }
+.dish-card .dish__name { -webkit-hyphens: auto; hyphens: auto; }
+.dish-card__photo {
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: 4px;
+  background: var(--beige) url('../assets/brand/emblem-gold-320.webp') center / 52% auto no-repeat;
+}
+.dish-card__photo img { width: 100%; height: 100%; object-fit: cover; }
+.dish-card__photo img.is-broken { display: none; }
+.dish-card__body { display: flex; flex-direction: column; height: 100%; }
+.dish-card .dish__options { padding-top: 8px; }
+.dish-card .dish__option,
+.dish-card .dish__option:not(:only-child) { display: flex; flex-direction: row-reverse; justify-content: flex-end; gap: 12px; margin: 0; text-align: left; }
+.dish-card .dish__price { order: 0; min-width: 0; }
+.dish-card .dish__option:not(:only-child) .dish__price { min-width: 4em; }
+@media (min-width: 600px) {
+  .dishes__cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(28px, 3vw, 40px) clamp(20px, 2.2vw, 32px); margin-top: 18px; }
+  .dish-card { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; gap: 14px; }
+  .dish-card__photo { aspect-ratio: 4 / 3; }
+  .dish-card .dish__options { margin-top: auto; padding-top: 12px; }
+}
+@media (min-width: 1180px) { .dishes__cards { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.menu-page__credits { margin-top: clamp(40px, 5vw, 64px); color: rgb(42 33 27 / 0.72); font-size: 0.875rem; }
+.menu-page__credits summary { width: fit-content; padding: 10px 0; cursor: pointer; }
+.menu-page__credits ul { columns: 260px; column-gap: 32px; margin: 8px 0 0; padding: 0; list-style: none; }
+.menu-page__credits li { padding: 3px 0; break-inside: avoid; overflow-wrap: anywhere; }
+
+/* Широкий экран: две колонки внутри подраздела, как разворот меню */
+@media (min-width: 1280px) {
+  .dishes__list { columns: 2; column-gap: clamp(48px, 5vw, 80px); }
+}
+@media print {
+  .site-header, .menu-page__nav, .menu-view, .page-end, .site-footer { display: none !important; }
+  .inner main { padding-top: 0; }
+  .menu-page { display: block; }
+}

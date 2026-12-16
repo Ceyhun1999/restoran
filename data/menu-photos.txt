@@ -1,0 +1,165 @@
+# Фото блюд для menu.html: внешние адреса, в проект картинки не скачиваются.
+# Формат: раздел | Название (как в menu.txt) | адрес фото | автор | лицензия | страница источника
+# Фото временные и чужие: заменить фотографиями блюд ресторана.
+# Блюдо без строки здесь показывается с эмблемой. После правки: python3 tools/build_menu.py
+cold-appetizers | Овощная нарезка | https://live.staticflickr.com/3011/3069689526_06a3ab06d6_z.jpg | Neeta Lind | CC BY 2.0 | https://www.flickr.com/photos/71132408@N00/3069689526
+cold-appetizers | Овощной букет | https://live.staticflickr.com/3155/3069689438_11c96bf6c1_z.jpg | Neeta Lind | CC BY 2.0 | https://www.flickr.com/photos/71132408@N00/3069689438
+cold-appetizers | Грибное лукошко | https://live.staticflickr.com/8856/28427781570_289b275bd4_z.jpg | jaystemmle | CC0 | https://www.flickr.com/photos/143528424@N03/28427781570
+cold-appetizers | Рулетики из баклажанов | https://upload.wikimedia.org/wikipedia/commons/thumb/4/4e/Roulade_aubergines_noix_-_la_cuisine_arm%C3%A9nienne.jpg/500px-Roulade_aubergines_noix_-_la_cuisine_arm%C3%A9nienne.jpg | TDP34 | CC BY 4.0 | https://commons.wikimedia.org/w/index.php?curid=162864338
+cold-appetizers | Сырное ассорти «Кавказская тарелка» | https://upload.wikimedia.org/wikipedia/commons/thumb/6/61/Sulguni_Georgian_cheese.jpg/500px-Sulguni_Georgian_cheese.jpg | Jon Gudorf Photography | CC BY-SA 2.0 | https://commons.wikimedia.org/w/index.php?curid=106536443
+cold-appetizers | Мясное ассорти | https://live.staticflickr.com/8464/8372586835_64c66b0ca1_z.jpg | Devika_smile | CC BY-SA 2.0 | https://www.flickr.com/photos/75531279@N05/8372586835
+cold-appetizers | Сырное ассорти «Европейская тарелка» | https://live.staticflickr.com/7407/9734286097_21b96d3686_z.jpg | Didriks | CC BY 2.0 | https://www.flickr.com/photos/49889671@N03/9734286097
+cold-appetizers | Язык говяжий с хреном | https://live.staticflickr.com/7149/6486768847_fcdf34f7e7_z.jpg | TheHungryDudes | CC BY 2.0 | https://www.flickr.com/photos/47854142@N04/6486768847
+cold-appetizers | Рыбное ассорти | https://live.staticflickr.com/2828/33928230905_aff1e29ee6_z.jpg | T.Tseng | CC BY 2.0 | https://www.flickr.com/photos/68147320@N02/33928230905
+cold-appetizers | Сёмга слабосолёная | https://live.staticflickr.com/3062/2788986518_d3b01c95ba_z.jpg | jetalone | CC BY 2.0 | https://www.flickr.com/photos/92203585@N00/2788986518
+cold-appetizers | Селёдочка под водочку | https://live.staticflickr.com/8204/29184718930_301571cf78_z.jpg | Lars Plougmann | CC BY-SA 2.0 | https://www.flickr.com/photos/75062596@N00/29184718930
+cold-appetizers | Маслины, оливки | https://live.staticflickr.com/5148/5622055101_bd649fe9e1_z.jpg | CeresB | CC BY 2.0 | https://www.flickr.com/photos/37054091@N06/5622055101
+cold-appetizers | Лимон | https://live.staticflickr.com/7431/16282281827_143c7e892c_z.jpg | Thad Zajdowicz | CC0 | https://www.flickr.com/photos/40632439@N00/16282281827
+salads | Греческий | https://live.staticflickr.com/8512/8562461142_f1fb52ed3b_z.jpg | Thriving Vegetarian | CC BY 2.0 | https://www.flickr.com/photos/90155432@N02/8562461142
+salads | Чобан-салат | https://live.staticflickr.com/5234/7091070917_af1fa80223_z.jpg | AndyRobertsPhotos | CC BY 2.0 | https://www.flickr.com/photos/21372046@N00/7091070917
+salads | Капрезе | https://live.staticflickr.com/7015/6662178673_8ce9c0444d_z.jpg | amlamster | CC BY 2.0 | https://www.flickr.com/photos/35892836@N07/6662178673
+salads | Мангал-салат | https://live.staticflickr.com/3246/2452525166_5dc40293a5_z.jpg | rusvaplauke | CC BY 2.0 | https://www.flickr.com/photos/7440954@N05/2452525166
+salads | Тёплый салат из карамелизированных баклажанов | https://live.staticflickr.com/3248/3142487135_4082edb23a_z.jpg | gaku. | CC BY 2.0 | https://www.flickr.com/photos/95926172@N00/3142487135
+salads | Цезарь с креветками, тёплый | https://live.staticflickr.com/493/19461199606_4d41bcf453_z.jpg | Prayitno / Thank you for (12 millions +) view | CC BY 2.0 | https://www.flickr.com/photos/34128007@N04/19461199606
+salads | Микс-салат с сёмгой | https://live.staticflickr.com/8298/7961789488_1b128b4ddb_z.jpg | Ruocaled | CC BY 2.0 | https://www.flickr.com/photos/54063325@N07/7961789488
+salads | Тёплый салат с сёмгой и моцареллой | https://live.staticflickr.com/62/200944451_96721f5de6_z.jpg | adactio | CC BY 2.0 | https://www.flickr.com/photos/74105777@N00/200944451
+salads | Руккола с креветками и авокадо, тёплый | https://live.staticflickr.com/4467/36824734214_e4fe02a04e_z.jpg | loustejskal.com | CC BY 2.0 | https://www.flickr.com/photos/63311602@N08/36824734214
+salads | Телячий язык | https://live.staticflickr.com/5164/5273264104_5d219c9716_z.jpg | Charles Haynes | CC BY-SA 2.0 | https://www.flickr.com/photos/87232391@N00/5273264104
+salads | Английский | https://live.staticflickr.com/1267/540146878_826747a737_z.jpg | RBerteig | CC BY 2.0 | https://www.flickr.com/photos/51035786238@N01/540146878
+salads | Тёплый салат с телятиной | https://live.staticflickr.com/2411/2400118187_535ac4f6a2_z.jpg | avlxyz | CC BY-SA 2.0 | https://www.flickr.com/photos/10559879@N00/2400118187
+salads | Цезарь с курицей | https://live.staticflickr.com/4051/4530287468_50d21af50f_z.jpg | mdid | CC BY 2.0 | https://www.flickr.com/photos/58246614@N00/4530287468
+salads | Оливье | https://upload.wikimedia.org/wikipedia/commons/thumb/6/62/Olivier_salad.jpg/500px-Olivier_salad.jpg | Eugene Kim | CC BY 2.0 | https://commons.wikimedia.org/w/index.php?curid=96293348
+salads | Губернатор | https://live.staticflickr.com/3028/2741889056_459481d216_z.jpg | [puamelia] | CC BY-SA 2.0 | https://www.flickr.com/photos/26226522@N08/2741889056
+hot-appetizers | Жульен грибной | https://live.staticflickr.com/8198/8227698373_0598d6de4f_z.jpg | SodanieChea | CC BY 2.0 | https://www.flickr.com/photos/41942551@N02/8227698373
+hot-appetizers | Жульен куриный | https://live.staticflickr.com/56/108074602_968dc0871b_z.jpg | eightysixx | CC BY-SA 2.0 | https://www.flickr.com/photos/27614399@N00/108074602
+hot-appetizers | Жульен с креветками | https://live.staticflickr.com/1056/5150733120_58dd60bca6_z.jpg | matsuyuki | CC BY-SA 2.0 | https://www.flickr.com/photos/12173213@N00/5150733120
+hot-appetizers | Хачапури по-мегрельски | https://upload.wikimedia.org/wikipedia/commons/thumb/0/08/Old_Tbilisi%2C_Georgian_khachapuri%2C_Georgia.jpg/500px-Old_Tbilisi%2C_Georgian_khachapuri%2C_Georgia.jpg | Vyacheslav Argenberg | CC BY 4.0 | https://commons.wikimedia.org/w/index.php?curid=116476948
+hot-appetizers | Хачапури по-аджарски | https://upload.wikimedia.org/wikipedia/commons/thumb/5/58/Adjarian_Khachapuri._Saint_Petersburg%2C_2024-07-24.jpg/500px-Adjarian_Khachapuri._Saint_Petersburg%2C_2024-07-24.jpg | Bestalex | CC0 | https://commons.wikimedia.org/w/index.php?curid=151013184
+hot-appetizers | Сулугуни жареный с брусничным соусом | https://live.staticflickr.com/5090/5301693881_378814dbc3_z.jpg | Edsel L | CC BY-SA 2.0 | https://www.flickr.com/photos/27119975@N00/5301693881
+hot-appetizers | Креветки тигровые в сливочном соусе | https://live.staticflickr.com/5445/17523464911_e384affc98_z.jpg | jeffreyw | CC BY 2.0 | https://www.flickr.com/photos/7927684@N03/17523464911
+hot-appetizers | Кутаб с мясом | https://upload.wikimedia.org/wikipedia/commons/thumb/c/ca/Azerbaijani_national_dish_Qutab_with_meat.jpg/500px-Azerbaijani_national_dish_Qutab_with_meat.jpg | Interfase | CC BY-SA 4.0 | https://commons.wikimedia.org/w/index.php?curid=35011141
+hot-appetizers | Кутаб с сыром | https://live.staticflickr.com/7807/44639156450_9d4bdd5d49_z.jpg | Red Moon Sanctuary | CC BY 2.0 | https://www.flickr.com/photos/71646105@N03/44639156450
+hot-appetizers | Кутаб с зеленью | https://upload.wikimedia.org/wikipedia/commons/thumb/5/59/Azerbaijani_national_dish_Qutab.jpg/500px-Azerbaijani_national_dish_Qutab.jpg | Interfase | CC BY-SA 4.0 | https://commons.wikimedia.org/w/index.php?curid=35011136
+bread | Хлеб | https://live.staticflickr.com/8503/8311347461_83e51a98d4_z.jpg | Editor B | CC BY 2.0 | https://www.flickr.com/photos/11018968@N00/8311347461
+bread | Хлебная корзина | https://live.staticflickr.com/4120/4919433992_d4646f5938_z.jpg | quinn.anya | CC BY-SA 2.0 | https://www.flickr.com/photos/53326337@N00/4919433992
+bread | Лепёшка домашняя | https://live.staticflickr.com/2628/3866547256_598decfd7a_z.jpg | Vegan Feast Catering | CC BY 2.0 | https://www.flickr.com/photos/25128194@N02/3866547256
+bread | Лаваш | https://upload.wikimedia.org/wikipedia/commons/thumb/3/31/California_Kabob_Kitchen_%28Los_Angeles%29_lavash_bread.jpg/500px-California_Kabob_Kitchen_%28Los_Angeles%29_lavash_bread.jpg | Benoît Prieur | CC0 | https://commons.wikimedia.org/w/index.php?curid=121123751
+soups | Борщ | https://live.staticflickr.com/3372/4643511529_3108948e11_z.jpg | avlxyz | CC BY-SA 2.0 | https://www.flickr.com/photos/10559879@N00/4643511529
+soups | Лапша куриная | https://live.staticflickr.com/3162/3079682439_351f008b11_z.jpg | bobjudge | CC BY 2.0 | https://www.flickr.com/photos/8286199@N08/3079682439
+soups | Солянка сборная | https://live.staticflickr.com/3888/14581373255_fdc8e26e87_z.jpg | lissac1 | CC BY 2.0 | https://www.flickr.com/photos/58886130@N03/14581373255
+soups | Уха по-царски | https://upload.wikimedia.org/wikipedia/commons/thumb/4/40/Uha_013.jpg/500px-Uha_013.jpg | Kagor | CC BY-SA 3.0 | https://commons.wikimedia.org/w/index.php?curid=23652820
+soups | Суп дюшбара | https://upload.wikimedia.org/wikipedia/commons/thumb/4/4c/Dushbara_in_broth.jpg/500px-Dushbara_in_broth.jpg | C980040 | CC BY-SA 4.0 | https://commons.wikimedia.org/w/index.php?curid=62041876
+soups | Суп харчо | https://upload.wikimedia.org/wikipedia/commons/thumb/a/a4/Kharcho_meat_soup.jpg/500px-Kharcho_meat_soup.jpg | A.Savin | CC BY-SA 3.0 | https://commons.wikimedia.org/w/index.php?curid=16672185
+soups | Суп пити | https://live.staticflickr.com/3287/5838024622_9ede9e1661_z.jpg | andré.luís | CC BY 2.0 | https://www.flickr.com/photos/48313345@N00/5838024622
+soups | Хашлама из баранины | https://upload.wikimedia.org/wikipedia/commons/thumb/5/58/Lamb_khashlama.jpg/500px-Lamb_khashlama.jpg | Dav Sargsyan | CC BY-SA 4.0 | https://commons.wikimedia.org/w/index.php?curid=185836659
+soups | Грибной | https://live.staticflickr.com/7062/6798550920_ee02527c9d_z.jpg | Lablascovegmenu | CC BY 2.0 | https://www.flickr.com/photos/35022955@N06/6798550920
+soups | Чечевичный | https://live.staticflickr.com/3444/3210281474_f3950cb1c0_z.jpg | bobjudge | CC BY 2.0 | https://www.flickr.com/photos/8286199@N08/3210281474
+mains | Телятина по-домашнему | https://live.staticflickr.com/7119/13393166514_d6293d1e59_z.jpg | jeffreyw | CC BY 2.0 | https://www.flickr.com/photos/7927684@N03/13393166514
+mains | Бефстроганов с картофельным пюре | https://upload.wikimedia.org/wikipedia/commons/thumb/4/4e/Beef_Stroganoff.jpg/500px-Beef_Stroganoff.jpg | Alpha @ Flickr | CC BY-SA 2.0 | https://commons.wikimedia.org/w/index.php?curid=43683936
+mains | Язык говяжий в сливочном соусе с грибами | https://upload.wikimedia.org/wikipedia/commons/thumb/4/45/Beefjf0159.JPG/500px-Beefjf0159.JPG | Ramon FVelasquez | CC BY-SA 3.0 | https://commons.wikimedia.org/w/index.php?curid=24957504
+mains | Свинина по-домашнему | https://live.staticflickr.com/7280/7422211238_36d4d0c68a_z.jpg | jeffreyw | CC BY 2.0 | https://www.flickr.com/photos/7927684@N03/7422211238
+mains | Отбивная из свинины | https://live.staticflickr.com/3677/13226310563_7905823cf1_z.jpg | patrickkuhl | CC BY 2.0 | https://www.flickr.com/photos/33398244@N00/13226310563
+mains | Мясо по-французски | https://live.staticflickr.com/2001/1977028224_9ff226bbe5_z.jpg | BarelyFitz | CC BY 2.0 | https://www.flickr.com/photos/43935390809@N01/1977028224
+mains | Баранина по-домашнему | https://live.staticflickr.com/7445/10320713316_f59ea2d9e1_z.jpg | jeffreyw | CC BY 2.0 | https://www.flickr.com/photos/7927684@N03/10320713316
+mains | Сёмга по-царски | https://live.staticflickr.com/8515/8471934486_95c05ea6a4_z.jpg | forestwildlife | CC BY 2.0 | https://www.flickr.com/photos/39307357@N05/8471934486
+mains | Сёмга под икорным соусом | https://live.staticflickr.com/3548/3460659990_c870ae346f_z.jpg | vauvau | CC BY 2.0 | https://www.flickr.com/photos/98193606@N00/3460659990
+mains | Сибас или дорадо в фольге | https://live.staticflickr.com/3302/3524130980_f0e999576f_z.jpg | thebittenword.com | CC BY 2.0 | https://www.flickr.com/photos/22198928@N00/3524130980
+mains | Сибас или дорадо на сковороде | https://live.staticflickr.com/2799/4499729966_bd9f661c71_z.jpg | purpaboo | CC BY 2.0 | https://www.flickr.com/photos/82904227@N00/4499729966
+mains | Котлеты куриные | https://live.staticflickr.com/9/85588440_106b567da4_z.jpg | ndrwfgg | CC BY 2.0 | https://www.flickr.com/photos/69024001@N00/85588440
+mains | Цыплёнок табака | https://upload.wikimedia.org/wikipedia/commons/thumb/9/9b/Chicken_tabaka.jpg/500px-Chicken_tabaka.jpg | Georgian Recipes at Georgia About | CC BY 3.0 | https://commons.wikimedia.org/w/index.php?curid=38133983
+mains | Курица по-домашнему | https://live.staticflickr.com/6174/6187320428_5b3e1945b3_z.jpg | TheGirlsNY | CC BY-SA 2.0 | https://www.flickr.com/photos/55768440@N00/6187320428
+mains | Джиз-быз | https://upload.wikimedia.org/wikipedia/commons/thumb/d/d0/Calf_liver%2C_Steckenroth.jpg/500px-Calf_liver%2C_Steckenroth.jpg | Gerda Arendt | CC0 | https://commons.wikimedia.org/w/index.php?curid=168419699
+mains | Долма в виноградном листе | https://live.staticflickr.com/8733/17001876292_aab8b52b57_z.jpg | lesya761 | CC BY-SA 2.0 | https://www.flickr.com/photos/128268906@N07/17001876292
+mains | Садж из курицы | https://live.staticflickr.com/2760/4317333959_1200003062_z.jpg | Loozrboy | CC BY-SA 2.0 | https://www.flickr.com/photos/30624156@N00/4317333959
+mains | Садж из телятины | https://live.staticflickr.com/7480/16173631136_3527338a1a_z.jpg | Nelo Hotsuma | CC BY 2.0 | https://www.flickr.com/photos/63122283@N06/16173631136
+mains | Садж из баранины | https://live.staticflickr.com/2270/2475256277_d2db3e3863_z.jpg | avlxyz | CC BY-SA 2.0 | https://www.flickr.com/photos/10559879@N00/2475256277
+mains | Садж из свинины | https://live.staticflickr.com/2111/2076222781_d9043d3d3d_z.jpg | avlxyz | CC BY-SA 2.0 | https://www.flickr.com/photos/10559879@N00/2076222781
+mains | Садж «Падишах» | https://live.staticflickr.com/6149/5976827848_db7d8ce4e7_z.jpg | pelican | CC BY-SA 2.0 | https://www.flickr.com/photos/85936780@N00/5976827848
+mains | Садж из сёмги | https://live.staticflickr.com/3619/3658810182_c3d0918de9_z.jpg | Social Geek | CC BY 2.0 | https://www.flickr.com/photos/26621831@N04/3658810182
+shashlik | Люля из курицы | https://live.staticflickr.com/8483/8178472222_7a2047a22c_z.jpg | Girl Interrupted Eating | CC BY 2.0 | https://www.flickr.com/photos/35468144810@N01/8178472222
+shashlik | Куриный шашлык | https://upload.wikimedia.org/wikipedia/commons/thumb/d/d5/Chicken_shashlik_at_chawkbazar_iftar_market.jpg/500px-Chicken_shashlik_at_chawkbazar_iftar_market.jpg | Wasiul Bahar | CC BY-SA 4.0 | https://commons.wikimedia.org/w/index.php?curid=133088744
+shashlik | Куриные крылышки | https://live.staticflickr.com/2639/3960268971_0ddf5502b6_z.jpg | avlxyz | CC BY-SA 2.0 | https://www.flickr.com/photos/10559879@N00/3960268971
+shashlik | Цыплёнок на мангале | https://live.staticflickr.com/2073/2650044008_ace0672c50_z.jpg | sporkist | CC BY 2.0 | https://www.flickr.com/photos/17879025@N00/2650044008
+shashlik | Свиная корейка | https://upload.wikimedia.org/wikipedia/commons/thumb/b/bf/Shashlik_made_of_pork.jpg/500px-Shashlik_made_of_pork.jpg | Limited fantasy | CC BY-SA 4.0 | https://commons.wikimedia.org/w/index.php?curid=147837194
+shashlik | Свиная шейка | https://live.staticflickr.com/3749/11297020555_942ef4abeb_z.jpg | Art (RUS) Potosi | CC BY 2.0 | https://www.flickr.com/photos/15962845@N07/11297020555
+shashlik | Свиные рёбрышки | https://live.staticflickr.com/65535/53398691092_fda3f302d3_z.jpg | Bex.Walton | CC BY 2.0 | https://www.flickr.com/photos/7831824@N04/53398691092
+shashlik | Каре ягнёнка | https://live.staticflickr.com/5509/11348683134_38f523b498_z.jpg | Neeta Lind | CC BY 2.0 | https://www.flickr.com/photos/71132408@N00/11348683134
+shashlik | Баранья мякоть | https://upload.wikimedia.org/wikipedia/commons/thumb/3/3b/Lamb_Shashlik_on_Bread_Roundal.jpg/500px-Lamb_Shashlik_on_Bread_Roundal.jpg | Allan Grey | CC BY-SA 2.0 | https://commons.wikimedia.org/w/index.php?curid=55125471
+shashlik | Бараньи семечки | https://upload.wikimedia.org/wikipedia/commons/thumb/c/cc/Grilled_lamb_ribs_2.jpg/500px-Grilled_lamb_ribs_2.jpg | Baoothersks | CC BY-SA 4.0 | https://commons.wikimedia.org/w/index.php?curid=128120728
+shashlik | Бараний язык | https://live.staticflickr.com/3601/3662300818_80a34b6d15_z.jpg | Nullumayulife | CC BY 2.0 | https://www.flickr.com/photos/72859063@N00/3662300818
+shashlik | Люля из баранины | https://upload.wikimedia.org/wikipedia/commons/thumb/9/9b/Lula_kebab.jpg/500px-Lula_kebab.jpg | Lesya Dolyk | CC BY-SA 2.0 | https://commons.wikimedia.org/w/index.php?curid=40113690
+shashlik | Шашлык из бараньей лопатки | https://upload.wikimedia.org/wikipedia/commons/thumb/7/78/Mangal_with_grilled_shashlik.jpg/500px-Mangal_with_grilled_shashlik.jpg | Alandislands | CC BY-SA 4.0 | https://commons.wikimedia.org/w/index.php?curid=125704538
+shashlik | Люля из телятины | https://upload.wikimedia.org/wikipedia/commons/thumb/9/93/Adana_kebab_with_bulgur.jpg/500px-Adana_kebab_with_bulgur.jpg | Sandstein | CC BY 3.0 | https://commons.wikimedia.org/w/index.php?curid=10886613
+shashlik | Телячья мякоть | https://upload.wikimedia.org/wikipedia/commons/thumb/8/8b/Homemade_Beef_Shashlik_with_tomato_and_lemon_in_white_plate_03.jpg/500px-Homemade_Beef_Shashlik_with_tomato_and_lemon_in_white_plate_03.jpg | Afifa Afrin | CC BY-SA 3.0 | https://commons.wikimedia.org/w/index.php?curid=56882263
+shashlik | Дорадо или сибас | https://live.staticflickr.com/5512/11476849023_d18eaf41c6_z.jpg | Peter O'Connor aka anemoneprojectors | CC BY-SA 2.0 | https://www.flickr.com/photos/58414938@N00/11476849023
+shashlik | Сёмга | https://upload.wikimedia.org/wikipedia/commons/thumb/2/21/Flame_grilled_salmon_steaks_%28herb_marinade_recipe%29.jpg/500px-Flame_grilled_salmon_steaks_%28herb_marinade_recipe%29.jpg | woodleywonderworks | CC BY 2.0 | https://commons.wikimedia.org/w/index.php?curid=136638912
+shashlik | Осетрина | https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Grilled_sturgeon_%2820228948905%29.jpg/500px-Grilled_sturgeon_%2820228948905%29.jpg | pelican from Tokyo, Japan | CC BY-SA 2.0 | https://commons.wikimedia.org/w/index.php?curid=77827940
+shashlik | Шашлык из тигровых креветок | https://live.staticflickr.com/65535/55596148790_f807316e58_z.jpg | Red Lobster Lover Joe twitter:RLLoverJoe | Public Domain | https://www.flickr.com/photos/164188154@N05/55596148790
+shashlik | Шашлык из грибов | https://live.staticflickr.com/4665/39136615605_7a169513ee_z.jpg | XH Ong | CC BY-SA 2.0 | https://www.flickr.com/photos/153731442@N07/39136615605
+shashlik | Шашлык из овощей | https://live.staticflickr.com/65535/51913552725_b8b67bf99c_z.jpg | jijokini | CC BY 2.0 | https://www.flickr.com/photos/194978137@N04/51913552725
+shashlik | Шашлык из молодого картофеля | https://live.staticflickr.com/4074/4777148153_8c819f7a83_z.jpg | Gudlyf | CC BY 2.0 | https://www.flickr.com/photos/80093862@N00/4777148153
+sides | Картофель жареный по-домашнему | https://live.staticflickr.com/3236/2881390493_f779139e1b_z.jpg | mdid | CC BY 2.0 | https://www.flickr.com/photos/58246614@N00/2881390493
+sides | Картофельное пюре | https://live.staticflickr.com/3182/3074428295_9446120354_z.jpg | crazytales562 | CC BY 2.0 | https://www.flickr.com/photos/73798453@N00/3074428295
+sides | Картофель по-деревенски | https://live.staticflickr.com/3498/3462956070_fe7f1dd4cb_z.jpg | megan.chromik | CC BY-SA 2.0 | https://www.flickr.com/photos/17796522@N08/3462956070
+sides | Рис отварной по-восточному | https://live.staticflickr.com/116/305698269_7ab5752616_z.jpg | rovingI | CC BY 2.0 | https://www.flickr.com/photos/70522326@N00/305698269
+sides | Картофель фри | https://live.staticflickr.com/3163/2932206250_46b0ba933f_z.jpg | stu_spivack | CC BY-SA 2.0 | https://www.flickr.com/photos/35034346243@N01/2932206250
+sides | Чёрный рис отварной | https://live.staticflickr.com/5556/14658988860_4cd8e0268e_z.jpg | storebukkebruse | CC BY 2.0 | https://www.flickr.com/photos/8536261@N07/14658988860
+sides | Дикий рис отварной | https://live.staticflickr.com/4079/4803087044_143e8985da_z.jpg | chordmonkey | CC BY 2.0 | https://www.flickr.com/photos/34046467@N06/4803087044
+beer-snacks | Фисташки | https://live.staticflickr.com/7175/6691400039_3521f0a274_z.jpg | DeNotenboer.nl | CC BY 2.0 | https://www.flickr.com/photos/74260741@N07/6691400039
+beer-snacks | Креветки отварные | https://live.staticflickr.com/5285/5212171657_e505e39f7f_z.jpg | Francis Storr | CC BY-SA 2.0 | https://www.flickr.com/photos/20218973@N00/5212171657
+beer-snacks | Сыр чечил | https://upload.wikimedia.org/wikipedia/commons/thumb/8/8e/%C3%87%C3%AE%C3%A7al_2.jpg/500px-%C3%87%C3%AE%C3%A7al_2.jpg | Paraw | CC BY-SA 4.0 | https://commons.wikimedia.org/w/index.php?curid=130473846
+sauces | Аджика по-домашнему | https://upload.wikimedia.org/wikipedia/commons/thumb/5/58/Adjika_e-citizen.jpg/500px-Adjika_e-citizen.jpg | Moonsun1981 | CC BY-SA 3.0 | https://commons.wikimedia.org/w/index.php?curid=16268088
+sauces | Ткемали | https://upload.wikimedia.org/wikipedia/commons/thumb/0/07/Tkemali_2.jpg/500px-Tkemali_2.jpg | Leslie Seaton from Seattle, WA, USA | CC BY 2.0 | https://commons.wikimedia.org/w/index.php?curid=35887285
+sauces | Чесночный | https://upload.wikimedia.org/wikipedia/commons/thumb/8/83/Aioli_mit_Oliven.jpg/500px-Aioli_mit_Oliven.jpg | Robert Kindermann aka RobertK. User RobertK on de.wikipedia | CC BY-SA 2.0 | https://commons.wikimedia.org/w/index.php?curid=1064823
+sauces | Наршараб | https://upload.wikimedia.org/wikipedia/commons/thumb/1/1b/Narsharab.jpg/500px-Narsharab.jpg | А. Кабанов | CC0 | https://commons.wikimedia.org/w/index.php?curid=16374766
+sauces | Соевый соус | https://live.staticflickr.com/65535/53069135075_85014532bb_z.jpg | kayylane.kl | CC BY 2.0 | https://www.flickr.com/photos/198620262@N03/53069135075
+sauces | Горчица | https://live.staticflickr.com/55/130162218_9e47b3c0f6_z.jpg | WordRidden | CC BY 2.0 | https://www.flickr.com/photos/97844767@N00/130162218
+sauces | Кетчуп | https://live.staticflickr.com/3502/3275416505_70c7e11069_z.jpg | EvelynGiggles | CC BY 2.0 | https://www.flickr.com/photos/23797059@N02/3275416505
+sauces | Майонез | https://live.staticflickr.com/2469/4059871654_a9260b24d5_z.jpg | Stacy Spensley | CC BY 2.0 | https://www.flickr.com/photos/21001756@N06/4059871654
+sauces | Мацони | https://live.staticflickr.com/3408/3478325077_e97e17832e_z.jpg | Stacy Spensley | CC BY 2.0 | https://www.flickr.com/photos/21001756@N06/3478325077
+dairy | Мацони | https://live.staticflickr.com/65535/50088084781_7d729b7101_z.jpg | Alabama Extension | CC0 | https://www.flickr.com/photos/184594136@N08/50088084781
+dairy | Айран с зеленью | https://upload.wikimedia.org/wikipedia/commons/thumb/4/44/Ayran_-_Ankara.jpg/500px-Ayran_-_Ankara.jpg | E4024 | CC BY-SA 4.0 | https://commons.wikimedia.org/w/index.php?curid=62200685
+dairy | Масло сливочное | https://upload.wikimedia.org/wikipedia/commons/thumb/f/f4/Butter_dish.jpg/500px-Butter_dish.jpg | The Digital Pimp | CC BY 2.0 | https://commons.wikimedia.org/w/index.php?curid=7639769
+desserts | Фруктовая нарезка | https://upload.wikimedia.org/wikipedia/commons/thumb/5/5f/Vanuatu_Tropical_Fruit_Platter.jpg/500px-Vanuatu_Tropical_Fruit_Platter.jpg | Asamboi | CC BY-SA 4.0 | https://commons.wikimedia.org/w/index.php?curid=170310987
+desserts | Фруктовая ваза | https://live.staticflickr.com/4099/4880797613_a883bef932_z.jpg | Denim Dave | CC BY 2.0 | https://www.flickr.com/photos/7325282@N02/4880797613
+desserts | Сухофрукты | https://live.staticflickr.com/51/107130438_1212f1809f_z.jpg | storem | CC BY-SA 2.0 | https://www.flickr.com/photos/12949199@N00/107130438
+desserts | Варенье в ассортименте | https://live.staticflickr.com/2449/3617909597_8fc16ce4f1_z.jpg | Veganbaking.net | CC BY-SA 2.0 | https://www.flickr.com/photos/31104779@N02/3617909597
+desserts | Пахлава | https://live.staticflickr.com/3655/3482667643_693423dfc6_z.jpg | avlxyz | CC BY-SA 2.0 | https://www.flickr.com/photos/10559879@N00/3482667643
+desserts | Тортик «Любовь и голуби» | https://live.staticflickr.com/3591/3540955623_4deca3684f_z.jpg | kimberlykv | CC BY 2.0 | https://www.flickr.com/photos/87542849@N00/3540955623
+desserts | Чизкейк «3 шоколада» | https://live.staticflickr.com/172/408788905_c412ee424f_z.jpg | spjwebster | CC BY 2.0 | https://www.flickr.com/photos/99522272@N00/408788905
+desserts | Тирамису | https://live.staticflickr.com/5020/5427325680_7119d9f26c_z.jpg | floluong | CC BY 2.0 | https://www.flickr.com/photos/45449692@N00/5427325680
+desserts | Брауни шоколадный | https://live.staticflickr.com/5304/5646257189_4e34a6c656_z.jpg | KJGarbutt | CC BY 2.0 | https://www.flickr.com/photos/25187937@N05/5646257189
+desserts | Мороженое в ассортименте | https://live.staticflickr.com/5027/5570757096_75b91ec923_z.jpg | theimpulsivebuy | CC BY-SA 2.0 | https://www.flickr.com/photos/27410581@N07/5570757096
+hot-drinks | Эспрессо | https://live.staticflickr.com/2190/2103960100_b87729cbed_z.jpg | mdid | CC BY 2.0 | https://www.flickr.com/photos/58246614@N00/2103960100
+hot-drinks | Американо | https://live.staticflickr.com/65535/50661444097_b675c03813_z.jpg | coffee-rank | CC BY 2.0 | https://www.flickr.com/photos/189612330@N06/50661444097
+hot-drinks | Капучино | https://live.staticflickr.com/4009/4437445488_f25e6fb2ca_z.jpg | Bryan Pocius | CC BY 2.0 | https://www.flickr.com/photos/57104631@N00/4437445488
+hot-drinks | Кофе по-турецки | https://live.staticflickr.com/2904/14245350315_4502b56d32_z.jpg | WordRidden | CC BY 2.0 | https://www.flickr.com/photos/97844767@N00/14245350315
+hot-drinks | Фруктовый чай | https://live.staticflickr.com/5069/5836263814_08d6fa782c_z.jpg | garryknight | CC BY 2.0 | https://www.flickr.com/photos/8176740@N05/5836263814
+hot-drinks | Чай чёрный | https://live.staticflickr.com/7539/15767435179_2b67fa6f0f_z.jpg | shankar s. | CC BY 2.0 | https://www.flickr.com/photos/77742560@N06/15767435179
+hot-drinks | Чай зелёный | https://live.staticflickr.com/8481/8189271371_56fe4d7aa7_z.jpg | Marntzu cook | CC BY 2.0 | https://www.flickr.com/photos/69701588@N05/8189271371
+hot-drinks | Чай с облепихой | https://live.staticflickr.com/3347/3648401261_587c4d82f5_z.jpg | Arthur Chapman | CC BY 2.0 | https://www.flickr.com/photos/32005048@N06/3648401261
+hot-drinks | Чай из целебных трав | https://live.staticflickr.com/5084/5322989133_fdd4462134_z.jpg | Charkrem | CC BY 2.0 | https://www.flickr.com/photos/10069023@N00/5322989133
+soft-drinks | Кока-Кола | https://live.staticflickr.com/7262/7767765016_3e0e28918b_z.jpg | Peter Zoon | CC BY 2.0 | https://www.flickr.com/photos/90208834@N00/7767765016
+soft-drinks | Кола, Спрайт | https://live.staticflickr.com/5710/22430593195_b2a3dfd7dc_z.jpg | Julien.Belli | CC BY 2.0 | https://www.flickr.com/photos/125615321@N04/22430593195
+soft-drinks | Лимонад | https://live.staticflickr.com/4147/5084101811_9f84644414_z.jpg | TheCulinaryGeek | CC BY 2.0 | https://www.flickr.com/photos/72949902@N00/5084101811
+soft-drinks | Минеральная вода «Рычал-Су» | https://live.staticflickr.com/3271/2361486485_1086e6c824_z.jpg | markhillary | CC BY 2.0 | https://www.flickr.com/photos/56087830@N00/2361486485
+soft-drinks | Минеральная вода «Боржоми» | https://live.staticflickr.com/2817/10704719706_30b61630cf_z.jpg | elyaqim | CC BY-SA 2.0 | https://www.flickr.com/photos/19364205@N00/10704719706
+soft-drinks | Red Bull | https://upload.wikimedia.org/wikipedia/commons/thumb/d/d4/Red_Bull_energy_drinks.jpg/500px-Red_Bull_energy_drinks.jpg | Oto Zapletal | CC BY-SA 4.0 | https://commons.wikimedia.org/w/index.php?curid=131682416
+soft-drinks | Вода | https://live.staticflickr.com/75/214038558_8ffd669c82_z.jpg | mrhayata | CC BY-SA 2.0 | https://www.flickr.com/photos/36516818@N00/214038558
+soft-drinks | Сок в ассортименте | https://live.staticflickr.com/1081/5105184060_de7ef07506_z.jpg | Flavio~ | CC BY 2.0 | https://www.flickr.com/photos/37873897@N06/5105184060
+soft-drinks | Морс | https://upload.wikimedia.org/wikipedia/commons/thumb/5/59/Cranberry_juice_in_a_cup.jpg/500px-Cranberry_juice_in_a_cup.jpg | Lisa Pinehill | CC BY-SA 2.0 | https://commons.wikimedia.org/w/index.php?curid=47104692
+soft-drinks | Компот домашний | https://upload.wikimedia.org/wikipedia/commons/thumb/f/fa/Kompot.jpg/500px-Kompot.jpg | Kagor | CC BY-SA 3.0 | https://commons.wikimedia.org/w/index.php?curid=22562772
+mocktails | «Кубок» | https://live.staticflickr.com/3277/2786411285_5289a162ab_z.jpg | Ruth and Dave | CC BY 2.0 | https://www.flickr.com/photos/95142644@N00/2786411285
+mocktails | «Освежающий» | https://live.staticflickr.com/4427/36743625773_0e5b6b3b81_z.jpg | Wallboat | CC0 | https://www.flickr.com/photos/151415985@N06/36743625773
+mocktails | «Ананасовый» | https://live.staticflickr.com/8099/8644050608_c1666cb50b_z.jpg | rjw1 | CC BY-SA 2.0 | https://www.flickr.com/photos/48524258@N00/8644050608
+mocktails | «Мохито» | https://live.staticflickr.com/3895/15072446911_5719a84a7e_z.jpg | PersonalCreations.com | CC BY 2.0 | https://www.flickr.com/photos/127294011@N07/15072446911
+mocktails | «Молочный» | https://live.staticflickr.com/3611/3500380742_d431537394_z.jpg | jencu | CC BY 2.0 | https://www.flickr.com/photos/10581108@N00/3500380742
+mocktails | «Банановый» | https://live.staticflickr.com/2891/11740934863_029553c52b_z.jpg | kurmanstaff | CC BY 2.0 | https://www.flickr.com/photos/62558987@N07/11740934863
+cocktails | «Мохито» | https://live.staticflickr.com/5602/30929683973_85463b97d2_z.jpg | Wine Dharma | CC BY 2.0 | https://www.flickr.com/photos/31027007@N08/30929683973
+cocktails | «Пина Колада» | https://live.staticflickr.com/3183/2706649797_921117f43d_z.jpg | DeaPeaJay | CC BY-SA 2.0 | https://www.flickr.com/photos/30815420@N00/2706649797
+cocktails | «Дайкири» | https://live.staticflickr.com/5036/7217270194_e3dfd651ae_z.jpg | Valters Krontals | CC BY 2.0 | https://www.flickr.com/photos/53442856@N06/7217270194
+cocktails | «Секс на пляже» | https://live.staticflickr.com/4087/5084102035_1012833917_z.jpg | TheCulinaryGeek | CC BY 2.0 | https://www.flickr.com/photos/72949902@N00/5084102035
+cocktails | «Лонг Айленд» | https://live.staticflickr.com/3081/2671201912_5bdf6885de_z.jpg | Uninen | CC BY-SA 2.0 | https://www.flickr.com/photos/29756225@N00/2671201912
+cocktails | «Текила Санрайз» | https://live.staticflickr.com/4153/5084702426_b59f61346d_z.jpg | Leszek.Leszczynski | CC BY 2.0 | https://www.flickr.com/photos/47190679@N06/5084702426
+cocktails | «Голубые Гавайи» | https://live.staticflickr.com/8108/8638464113_63e36da7a4_z.jpg | daryl_mitchell | CC BY-SA 2.0 | https://www.flickr.com/photos/49169223@N00/8638464113
+cocktails | «Виски Кола» | https://live.staticflickr.com/5173/5501872032_2ef9fe7749_z.jpg | LifeSupercharger | CC BY 2.0 | https://www.flickr.com/photos/8047705@N02/5501872032

@@ -10,10 +10,10 @@
   <link rel="preconnect" href="https://api-maps.yandex.ru">
   <link rel="stylesheet" href="assets/vendor/swiper/swiper-bundle.min.css">
   <link rel="preload" href="assets/fonts/prata-cyrillic-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" as="image" href="assets/images/temp/hero-light-1280.webp"
-        imagesrcset="assets/images/temp/hero-light-800.webp 800w, assets/images/temp/hero-light-1280.webp 1280w, assets/images/temp/hero-light-2400.webp 2400w"
+  <link rel="preload" as="image" href="assets/images/restaurant/hero-hall-1280.webp"
+        imagesrcset="assets/images/restaurant/hero-hall-800.webp 800w, assets/images/restaurant/hero-hall-1280.webp 1280w, assets/images/restaurant/hero-hall-1599.webp 1599w"
         imagesizes="100vw" fetchpriority="high">
-  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/styles.css?v=20261216f">
   <script>
     // Сразу помечаем, что JS есть, и прячем элементы первого экрана до старта анимации.
     // Если анимация не стартует за 3 с, контент всё равно показывается.
@@ -64,9 +64,10 @@
       <nav class="site-header__nav" aria-label="Основная навигация">
         <ul>
           <li><a href="menu.html">Меню</a></li>
-          <li><a href="halls.html">Залы и мероприятия</a></li>
-          <li><a href="delivery.html">Доставка</a></li>
-          <li><a href="#contacts">Контакты</a></li>
+          <li><a href="about.html">О&nbsp;ресторане</a></li>
+          <li><a href="halls.html">Залы</a></li>
+          <li><a href="gallery.html">Фотогалерея</a></li>
+          <li><a href="contacts.html">Контакты</a></li>
         </ul>
       </nav>
 
@@ -77,7 +78,7 @@
       </a>
 
       <div class="site-header__aside">
-        <a class="site-header__address" href="#contacts">Горки-2, д. 17</a>
+        <a class="site-header__address" href="contacts.html">Рублёво-Успенское ш., 17</a>
         <a class="btn btn--line site-header__book" href="#booking" data-magnetic>
           <span class="book-long">Забронировать столик</span><span class="book-short" aria-hidden="true">Бронь</span>
         </a>
@@ -96,14 +97,15 @@
     <nav aria-label="Меню сайта">
       <ul class="site-menu__list">
         <li><a href="menu.html">Меню</a></li>
-        <li><a href="halls.html">Залы и мероприятия</a></li>
-        <li><a href="delivery.html">Доставка</a></li>
-        <li><a href="#contacts">Контакты</a></li>
+        <li><a href="about.html">О&nbsp;ресторане</a></li>
+        <li><a href="halls.html">Залы и балкон</a></li>
+        <li><a href="gallery.html">Фотогалерея</a></li>
+        <li><a href="contacts.html">Контакты</a></li>
       </ul>
     </nav>
     <div class="site-menu__foot">
       <a class="btn btn--gold" href="#booking">Забронировать столик</a>
-      <p>Ресторан «Любовь и голуби»<br>Горки-2, д. 17</p>
+      <p>Ресторан «Любовь и голуби»<br>Рублёво-Успенское шоссе, 17, ТЦ&nbsp;«Перекрёсток»</p>
     </div>
   </dialog>
 
@@ -111,9 +113,9 @@
     <section class="hero" aria-labelledby="hero-title">
       <div class="hero__media" data-hero-media>
         <picture>
-          <img src="assets/images/temp/hero-light-1280.webp"
-               srcset="assets/images/temp/hero-light-800.webp 800w, assets/images/temp/hero-light-1280.webp 1280w, assets/images/temp/hero-light-2400.webp 2400w"
-               sizes="100vw" width="2400" height="1600"
+          <img src="assets/images/restaurant/hero-hall-1280.webp"
+               srcset="assets/images/restaurant/hero-hall-800.webp 800w, assets/images/restaurant/hero-hall-1280.webp 1280w, assets/images/restaurant/hero-hall-1599.webp 1599w"
+               sizes="100vw" width="1599" height="1599"
                alt="Зал ресторана с сервированными столами"
                fetchpriority="high" decoding="async">
         </picture>
@@ -135,7 +137,7 @@
           <div class="hero__actions">
             <a class="btn btn--gold" href="#booking" data-magnetic>Забронировать столик</a>
             <a class="btn btn--line" href="menu.html" data-magnetic>Посмотреть меню</a>
-            <a class="hero__link" href="delivery.html">Заказать доставку</a>
+            <a class="hero__link" href="contacts.html">Заказать доставку</a>
           </div>
         </div>
       </div>
@@ -172,116 +174,118 @@
         </div>
       </div>
       <div class="menu-cats__viewport">
-        <ul class="menu-cats__track" id="menu-cats-track" data-slider-track>
-          <li class="menu-cats__item">
+        <div class="swiper slider" data-slider-swiper>
+        <ul class="swiper-wrapper menu-cats__track" id="menu-cats-track">
+          <li class="swiper-slide menu-cats__item">
             <a class="cat-card" href="menu.html#cold-appetizers">
               <img src="assets/images/menu/cold.webp" width="640" height="853" alt="" loading="lazy" decoding="async">
               <span class="cat-card__title">Холодные закуски</span>
             </a>
           </li>
-          <li class="menu-cats__item">
+          <li class="swiper-slide menu-cats__item">
             <a class="cat-card" href="menu.html#salads">
               <img src="assets/images/menu/salads.webp" width="640" height="853" alt="" loading="lazy" decoding="async">
               <span class="cat-card__title">Салаты</span>
             </a>
           </li>
-          <li class="menu-cats__item">
+          <li class="swiper-slide menu-cats__item">
             <a class="cat-card" href="menu.html#hot-appetizers">
               <img src="assets/images/menu/hot.webp" width="640" height="853" alt="" loading="lazy" decoding="async">
               <span class="cat-card__title">Горячие закуски</span>
             </a>
           </li>
-          <li class="menu-cats__item">
+          <li class="swiper-slide menu-cats__item">
             <a class="cat-card" href="menu.html#bread">
               <img src="assets/images/menu/bread.webp" width="640" height="853" alt="" loading="lazy" decoding="async">
               <span class="cat-card__title">Хлебные изделия</span>
             </a>
           </li>
-          <li class="menu-cats__item">
+          <li class="swiper-slide menu-cats__item">
             <a class="cat-card" href="menu.html#soups">
               <img src="assets/images/menu/soups.webp" width="640" height="853" alt="" loading="lazy" decoding="async">
               <span class="cat-card__title">Первые блюда</span>
             </a>
           </li>
-          <li class="menu-cats__item">
+          <li class="swiper-slide menu-cats__item">
             <a class="cat-card" href="menu.html#mains">
               <img src="assets/images/menu/mains.webp" width="640" height="853" alt="" loading="lazy" decoding="async">
               <span class="cat-card__title">Вторые блюда</span>
             </a>
           </li>
-          <li class="menu-cats__item">
+          <li class="swiper-slide menu-cats__item">
             <a class="cat-card" href="menu.html#shashlik">
               <img src="assets/images/menu/shashlik.webp" width="640" height="853" alt="" loading="lazy" decoding="async">
               <span class="cat-card__title">Шашлыки</span>
             </a>
           </li>
-          <li class="menu-cats__item">
+          <li class="swiper-slide menu-cats__item">
             <a class="cat-card" href="menu.html#sides">
               <img src="assets/images/menu/sides.webp" width="640" height="853" alt="" loading="lazy" decoding="async">
               <span class="cat-card__title">Гарниры</span>
             </a>
           </li>
-          <li class="menu-cats__item">
+          <li class="swiper-slide menu-cats__item">
             <a class="cat-card" href="menu.html#beer-snacks">
               <img src="assets/images/menu/beer.webp" width="640" height="853" alt="" loading="lazy" decoding="async">
               <span class="cat-card__title">Закуски к пиву</span>
             </a>
           </li>
-          <li class="menu-cats__item">
+          <li class="swiper-slide menu-cats__item">
             <a class="cat-card" href="menu.html#sauces">
               <img src="assets/images/menu/sauces.webp" width="640" height="853" alt="" loading="lazy" decoding="async">
               <span class="cat-card__title">Соусы</span>
             </a>
           </li>
-          <li class="menu-cats__item">
+          <li class="swiper-slide menu-cats__item">
             <a class="cat-card" href="menu.html#dairy">
               <img src="assets/images/menu/dairy.webp" width="640" height="853" alt="" loading="lazy" decoding="async">
               <span class="cat-card__title">Кисломолочные продукты</span>
             </a>
           </li>
-          <li class="menu-cats__item">
+          <li class="swiper-slide menu-cats__item">
             <a class="cat-card" href="menu.html#desserts">
               <img src="assets/images/menu/desserts.webp" width="640" height="853" alt="" loading="lazy" decoding="async">
               <span class="cat-card__title">Десерты</span>
             </a>
           </li>
-          <li class="menu-cats__item">
+          <li class="swiper-slide menu-cats__item">
             <a class="cat-card" href="menu.html#hot-drinks">
               <img src="assets/images/menu/coffee.webp" width="640" height="853" alt="" loading="lazy" decoding="async">
               <span class="cat-card__title">Горячие напитки</span>
             </a>
           </li>
-          <li class="menu-cats__item">
+          <li class="swiper-slide menu-cats__item">
             <a class="cat-card" href="menu.html#soft-drinks">
               <img src="assets/images/menu/soft.webp" width="640" height="853" alt="" loading="lazy" decoding="async">
               <span class="cat-card__title">Прохладительные напитки</span>
             </a>
           </li>
-          <li class="menu-cats__item">
+          <li class="swiper-slide menu-cats__item">
             <a class="cat-card" href="menu.html#mocktails">
               <img src="assets/images/menu/mocktails.webp" width="640" height="853" alt="" loading="lazy" decoding="async">
               <span class="cat-card__title">Безалкогольные коктейли</span>
             </a>
           </li>
-          <li class="menu-cats__item">
+          <li class="swiper-slide menu-cats__item">
             <a class="cat-card" href="menu.html#wine">
               <img src="assets/images/menu/wine.webp" width="640" height="853" alt="" loading="lazy" decoding="async">
               <span class="cat-card__title">Винная карта</span>
             </a>
           </li>
-          <li class="menu-cats__item">
+          <li class="swiper-slide menu-cats__item">
             <a class="cat-card" href="menu.html#spirits">
               <img src="assets/images/menu/spirits.webp" width="640" height="853" alt="" loading="lazy" decoding="async">
               <span class="cat-card__title">Крепкий алкоголь</span>
             </a>
           </li>
-          <li class="menu-cats__item">
+          <li class="swiper-slide menu-cats__item">
             <a class="cat-card" href="menu.html#cocktails">
               <img src="assets/images/menu/cocktails.webp" width="640" height="853" alt="" loading="lazy" decoding="async">
               <span class="cat-card__title">Алкогольные коктейли</span>
             </a>
           </li>
         </ul>
+      </div>
       </div>
     </section>
 
@@ -300,43 +304,45 @@
           </button>
         </div>
       </div>
-      <ul class="menu-cats__track halls__track" id="halls-track" data-slider-track>
-          <li class="halls__item">
+      <div class="swiper slider" data-slider-swiper>
+        <ul class="swiper-wrapper menu-cats__track halls__track" id="halls-track">
+          <li class="swiper-slide halls__item">
             <article class="hall-card">
-              <img src="assets/images/halls/hall-1-1344.webp" srcset="assets/images/halls/hall-1-720.webp 720w, assets/images/halls/hall-1-1344.webp 1344w" sizes="(min-width: 1024px) 62vw, 86vw" width="1344" height="900" alt="" loading="lazy" decoding="async">
+              <img src="assets/images/restaurant/hall-1-1344.webp" srcset="assets/images/restaurant/hall-1-720.webp 720w, assets/images/restaurant/hall-1-1344.webp 1344w" sizes="(min-width: 1024px) 62vw, 86vw" width="1344" height="900" alt="" loading="lazy" decoding="async">
               <div class="hall-card__body">
                 <h3 class="hall-card__title">Первый зал</h3>
                 <p class="hall-card__text">Для банкета, юбилея или свадьбы. Вместимость и условия подскажет администратор.</p>
-                <a class="btn btn--line" href="halls.html?hall=hall-1" aria-label="Узнать условия: Первый зал">Узнать условия</a>
+                <a class="btn btn--line" href="halls.html#hall-1" aria-label="Смотреть зал: Первый зал">Смотреть зал</a>
               </div>
             </article>
           </li>
-          <li class="halls__item">
+          <li class="swiper-slide halls__item">
             <article class="hall-card">
-              <img src="assets/images/halls/hall-2-light-1344.webp" srcset="assets/images/halls/hall-2-light-720.webp 720w, assets/images/halls/hall-2-light-1344.webp 1344w" sizes="(min-width: 1024px) 62vw, 86vw" width="1344" height="900" alt="" loading="lazy" decoding="async">
+              <img src="assets/images/restaurant/hall-2-1344.webp" srcset="assets/images/restaurant/hall-2-720.webp 720w, assets/images/restaurant/hall-2-1344.webp 1344w" sizes="(min-width: 1024px) 62vw, 86vw" width="1344" height="900" alt="" loading="lazy" decoding="async">
               <div class="hall-card__body">
                 <h3 class="hall-card__title">Второй зал</h3>
                 <p class="hall-card__text">Для камерного вечера или семейного праздника. Вместимость и условия подскажет администратор.</p>
-                <a class="btn btn--line" href="halls.html?hall=hall-2" aria-label="Узнать условия: Второй зал">Узнать условия</a>
+                <a class="btn btn--line" href="halls.html#hall-2" aria-label="Смотреть зал: Второй зал">Смотреть зал</a>
               </div>
             </article>
           </li>
-          <li class="halls__item">
+          <li class="swiper-slide halls__item">
             <article class="hall-card">
               <img src="assets/images/halls/balcony-light-1344.webp" srcset="assets/images/halls/balcony-light-720.webp 720w, assets/images/halls/balcony-light-1344.webp 1344w" sizes="(min-width: 1024px) 62vw, 86vw" width="1344" height="900" alt="" loading="lazy" decoding="async">
               <div class="hall-card__body">
                 <h3 class="hall-card__title">Балкон</h3>
                 <p class="hall-card__text">Столики на балконе. Возможность брони уточняйте у администратора.</p>
-                <a class="btn btn--line" href="halls.html?hall=balcony" aria-label="Узнать условия: Балкон">Узнать условия</a>
+                <a class="btn btn--line" href="halls.html#balcony">Смотреть балкон</a>
               </div>
             </article>
           </li>
       </ul>
+      </div>
     </section>
 
     <section class="about" id="about" aria-labelledby="about-title">
       <figure class="about__media" data-about-media>
-        <img src="assets/images/about/mangal-1040.webp" srcset="assets/images/about/mangal-560.webp 560w, assets/images/about/mangal-1040.webp 1040w" sizes="(min-width: 1024px) 36vw, 100vw" width="1040" height="1300" alt="Шампуры с мясом над углями мангала" loading="lazy" decoding="async">
+        <img src="assets/images/restaurant/about-table-1040.webp" srcset="assets/images/restaurant/about-table-560.webp 560w, assets/images/restaurant/about-table-1040.webp 1040w" sizes="(min-width: 1024px) 36vw, 100vw" width="1040" height="1300" alt="Стол с синими тарелками, диван и цветы в зале ресторана" loading="lazy" decoding="async">
       </figure>
       <div class="about__text">
         <h2 class="about__title" id="about-title">О ресторане</h2>
@@ -344,15 +350,16 @@
         <p>Главное в&nbsp;меню — кавказская кухня: дюшбара, пити, хашлама, долма в&nbsp;виноградном листе и&nbsp;садж на&nbsp;двоих. Рядом с&nbsp;ней домашние блюда: борщ, солянка, телятина и&nbsp;курица <span class="nowrap">по-домашнему</span>.</p>
         <p>К&nbsp;столу — вина Азербайджана, Грузии и&nbsp;Крыма, а&nbsp;на&nbsp;десерт — фирменный тортик «Любовь и&nbsp;голуби».</p>
         <div class="about__links">
+          <a class="about__link" href="about.html">Подробнее о&nbsp;ресторане</a>
           <a class="about__link" href="menu.html">Посмотреть меню</a>
-          <a class="about__link" href="#halls">Залы и&nbsp;мероприятия</a>
+          <a class="about__link" href="halls.html">Залы и&nbsp;балкон</a>
         </div>
       </div>
     </section>
 
     <section class="booking" id="booking" aria-labelledby="booking-title">
       <div class="booking__bg" aria-hidden="true">
-        <img src="assets/images/booking/table-light-1280.webp" srcset="assets/images/booking/table-light-1280.webp 1280w, assets/images/booking/table-light-2400.webp 2400w" sizes="100vw" width="2400" height="1602" alt="" loading="lazy" decoding="async" data-booking-bg>
+        <img src="assets/images/restaurant/booking-table-1512.webp" srcset="assets/images/restaurant/booking-table-800.webp 800w, assets/images/restaurant/booking-table-1512.webp 1512w" sizes="100vw" width="1512" height="1512" alt="" loading="lazy" decoding="async" data-booking-bg>
       </div>
 
       <div class="booking__intro">
@@ -361,17 +368,14 @@
         <ol class="booking__steps">
           <li><span class="booking__step-n" aria-hidden="true">1</span><span>Вы оставляете заявку на&nbsp;сайте</span></li>
           <li><span class="booking__step-n" aria-hidden="true">2</span><span>Администратор перезванивает и&nbsp;подтверждает бронь</span></li>
-          <li><span class="booking__step-n" aria-hidden="true">3</span><span>Столик ждёт вас в&nbsp;Горках-2, д.&nbsp;17</span></li>
+          <li><span class="booking__step-n" aria-hidden="true">3</span><span>Столик ждёт вас на&nbsp;Рублёво-Успенском шоссе,&nbsp;17</span></li>
         </ol>
       </div>
 
       <div class="booking__card" data-booking-card>
-        <img class="booking__emblem" src="assets/brand/emblem-gold-320.webp" width="784" height="506" alt="" loading="lazy" decoding="async">
-        <p class="booking__card-title">Заявка на&nbsp;бронь</p>
-
         <form class="lead-form" data-lead-form="booking" novalidate>
-          <div class="lead-form__row lead-form__row--dt">
-            <div class="field">
+          <div class="lead-form__row lead-form__row--visit">
+            <div class="field field--date">
               <label for="bk-date">Дата</label>
               <input id="bk-date" name="date" type="date" required autocomplete="off" aria-describedby="bk-date-err">
               <div class="field__quick" role="group" aria-label="Быстрый выбор даты">
@@ -385,19 +389,18 @@
               <input id="bk-time" name="time" type="time" step="900" required autocomplete="off" aria-describedby="bk-time-err">
               <p class="field__error" id="bk-time-err" hidden></p>
             </div>
+            <fieldset class="field field--guests" aria-describedby="bk-guests-err">
+              <legend>Гостей</legend>
+              <div class="chips"><label class="chip"><input type="radio" name="guestsPreset" value="1"><span>1</span></label><label class="chip"><input type="radio" name="guestsPreset" value="2" checked><span>2</span></label><label class="chip"><input type="radio" name="guestsPreset" value="3"><span>3</span></label><label class="chip"><input type="radio" name="guestsPreset" value="4"><span>4</span></label><label class="chip"><input type="radio" name="guestsPreset" value="5"><span>5</span></label><label class="chip"><input type="radio" name="guestsPreset" value="6"><span>6</span></label><label class="chip"><input type="radio" name="guestsPreset" value="more" aria-label="Больше шести"><span aria-hidden="true">7+</span></label></div>
+              <div class="field__more" data-guests-more hidden>
+                <label class="visually-hidden" for="bk-guests">Сколько гостей</label>
+                <input id="bk-guests" name="guests" type="number" inputmode="numeric" min="7" max="100" placeholder="Сколько гостей…" autocomplete="off" aria-describedby="bk-guests-err">
+              </div>
+              <p class="field__error" id="bk-guests-err" hidden></p>
+            </fieldset>
           </div>
 
-          <fieldset class="field field--guests" aria-describedby="bk-guests-err">
-            <legend>Гостей</legend>
-            <div class="chips"><label class="chip"><input type="radio" name="guestsPreset" value="1"><span>1</span></label><label class="chip"><input type="radio" name="guestsPreset" value="2" checked><span>2</span></label><label class="chip"><input type="radio" name="guestsPreset" value="3"><span>3</span></label><label class="chip"><input type="radio" name="guestsPreset" value="4"><span>4</span></label><label class="chip"><input type="radio" name="guestsPreset" value="5"><span>5</span></label><label class="chip"><input type="radio" name="guestsPreset" value="6"><span>6</span></label><label class="chip"><input type="radio" name="guestsPreset" value="more" aria-label="Больше шести"><span aria-hidden="true">7+</span></label></div>
-            <div class="field__more" data-guests-more hidden>
-              <label class="visually-hidden" for="bk-guests">Сколько гостей</label>
-              <input id="bk-guests" name="guests" type="number" inputmode="numeric" min="7" max="100" placeholder="Сколько гостей…" autocomplete="off" aria-describedby="bk-guests-err">
-            </div>
-            <p class="field__error" id="bk-guests-err" hidden></p>
-          </fieldset>
-
-          <div class="lead-form__row lead-form__row--2">
+          <div class="lead-form__row lead-form__row--guest">
             <div class="field">
               <label for="bk-name">Имя</label>
               <input id="bk-name" name="name" type="text" required autocomplete="given-name" aria-describedby="bk-name-err">
@@ -408,11 +411,10 @@
               <input id="bk-phone" name="phone" type="tel" inputmode="tel" required autocomplete="tel" placeholder="+7 900 123-45-67" aria-describedby="bk-phone-err">
               <p class="field__error" id="bk-phone-err" hidden></p>
             </div>
-          </div>
-
-          <div class="field">
-            <label for="bk-comment">Пожелания <span class="field__opt">необязательно</span></label>
-            <textarea id="bk-comment" name="comment" rows="2" autocomplete="off" placeholder="Например, столик у окна или детский стульчик…"></textarea>
+            <div class="field field--comment">
+              <label for="bk-comment">Пожелания <span class="field__opt">необязательно</span></label>
+              <textarea id="bk-comment" name="comment" rows="1" autocomplete="off" placeholder="Столик у окна…"></textarea>
+            </div>
           </div>
 
           <!-- ловушка для ботов: людям не видна -->
@@ -421,19 +423,21 @@
             <input id="bk-site" name="website" type="text" tabindex="-1" autocomplete="off">
           </div>
 
-          <div class="field">
-            <label class="check">
-              <input name="consent" type="checkbox" required aria-describedby="bk-consent-err">
-              <span>Согласен на&nbsp;обработку персональных данных по&nbsp;<a href="privacy.html">политике конфиденциальности</a></span>
-            </label>
-            <p class="field__error" id="bk-consent-err" hidden></p>
-          </div>
+          <div class="lead-form__end">
+            <div class="field">
+              <label class="check">
+                <input name="consent" type="checkbox" required aria-describedby="bk-consent-err">
+                <span>Согласен на&nbsp;обработку персональных данных по&nbsp;<a href="privacy.html">политике конфиденциальности</a></span>
+              </label>
+              <p class="field__error" id="bk-consent-err" hidden></p>
+            </div>
 
-          <div class="lead-form__foot">
-            <button class="btn btn--gold" type="submit" data-lead-submit>
-              <span data-lead-submit-text>Забронировать столик</span>
-            </button>
-            <p class="lead-form__status" data-lead-status role="alert" hidden></p>
+            <div class="lead-form__foot">
+              <button class="btn btn--gold" type="submit" data-lead-submit>
+                <span data-lead-submit-text>Забронировать столик</span>
+              </button>
+              <p class="lead-form__status" data-lead-status role="alert" hidden></p>
+            </div>
           </div>
         </form>
 
@@ -445,8 +449,8 @@
       </div>
     </section>
 
-    <section class="gallery" id="gallery" aria-labelledby="gallery-title">
-      <!-- PLACEHOLDER: фото временные (Unsplash, см. assets/images/temp/CREDITS.md), заменить на фото ресторана -->
+    <section class="gallery" id="gallery" data-gallery aria-labelledby="gallery-title">
+      <!-- Фото ресторана: assets/images/restaurant/. PLACEHOLDER: фото блюд временные (Unsplash, см. assets/images/temp/CREDITS.md) -->
       <div class="menu-cats__head gallery__head">
         <div class="menu-cats__heading">
           <h2 class="menu-cats__title" id="gallery-title">Фотогалерея</h2>
@@ -463,68 +467,72 @@
       </div>
       <div class="swiper gallery__swiper" id="gallery-swiper">
         <div class="swiper-wrapper">
-          <div class="swiper-slide gallery__slide gallery__slide--l">
-            <button class="gallery__card" type="button" data-gallery-open="0" data-full="assets/images/gallery/hall-light-1600.webp" data-w="1600" data-h="1200">
-              <img src="assets/images/gallery/hall-light-800.webp" width="800" height="600" alt="Светлый зал ресторана" loading="lazy" decoding="async">
+          <div class="swiper-slide gallery__slide gallery__slide--p">
+            <button class="gallery__card" type="button" data-gallery-open="0" data-full="assets/images/restaurant/gallery-banner-1200.webp" data-w="1134" data-h="1512">
+              <img src="assets/images/restaurant/gallery-banner-600.webp" width="600" height="800" alt="Накрытый стол и панно с голубями и эмблемой ресторана" loading="lazy" decoding="async">
             </button>
           </div>
           <div class="swiper-slide gallery__slide gallery__slide--l">
-            <button class="gallery__card" type="button" data-gallery-open="1" data-full="assets/images/gallery/mangal-1600.webp" data-w="1600" data-h="1200">
+            <button class="gallery__card" type="button" data-gallery-open="1" data-full="assets/images/restaurant/gallery-plates-1600.webp" data-w="1599" data-h="1199">
+              <img src="assets/images/restaurant/gallery-plates-800.webp" width="800" height="600" alt="Сервировка с синими тарелками на деревянном столе" loading="lazy" decoding="async">
+            </button>
+          </div>
+          <div class="swiper-slide gallery__slide gallery__slide--l">
+            <button class="gallery__card" type="button" data-gallery-open="2" data-full="assets/images/gallery/mangal-1600.webp" data-w="1600" data-h="1200">
               <img src="assets/images/gallery/mangal-800.webp" width="800" height="600" alt="Шашлык на мангале" loading="lazy" decoding="async">
             </button>
           </div>
           <div class="swiper-slide gallery__slide gallery__slide--p">
-            <button class="gallery__card" type="button" data-gallery-open="2" data-full="assets/images/gallery/khinkali-1600.webp" data-w="1200" data-h="1600">
-              <img src="assets/images/gallery/khinkali-800.webp" width="600" height="800" alt="Хинкали" loading="lazy" decoding="async">
+            <button class="gallery__card" type="button" data-gallery-open="3" data-full="assets/images/restaurant/gallery-bar-1200.webp" data-w="1199" data-h="1599">
+              <img src="assets/images/restaurant/gallery-bar-600.webp" width="600" height="800" alt="Барная стойка" loading="lazy" decoding="async">
             </button>
           </div>
           <div class="swiper-slide gallery__slide gallery__slide--l">
-            <button class="gallery__card" type="button" data-gallery-open="3" data-full="assets/images/gallery/wine-1600.webp" data-w="1600" data-h="1200">
-              <img src="assets/images/gallery/wine-800.webp" width="800" height="600" alt="Бокалы красного вина" loading="lazy" decoding="async">
+            <button class="gallery__card" type="button" data-gallery-open="4" data-full="assets/images/restaurant/gallery-flowers-1600.webp" data-w="1599" data-h="1199">
+              <img src="assets/images/restaurant/gallery-flowers-800.webp" width="800" height="600" alt="Стол с диваном и розовые гортензии" loading="lazy" decoding="async">
             </button>
           </div>
           <div class="swiper-slide gallery__slide gallery__slide--p">
-            <button class="gallery__card" type="button" data-gallery-open="4" data-full="assets/images/gallery/khachapuri-1600.webp" data-w="1200" data-h="1600">
+            <button class="gallery__card" type="button" data-gallery-open="5" data-full="assets/images/gallery/khachapuri-1600.webp" data-w="1200" data-h="1600">
               <img src="assets/images/gallery/khachapuri-800.webp" width="600" height="800" alt="Хачапури" loading="lazy" decoding="async">
             </button>
           </div>
-          <div class="swiper-slide gallery__slide gallery__slide--l">
-            <button class="gallery__card" type="button" data-gallery-open="5" data-full="assets/images/gallery/service-1600.webp" data-w="1600" data-h="1200">
-              <img src="assets/images/gallery/service-800.webp" width="800" height="600" alt="Официант подаёт блюда к столу" loading="lazy" decoding="async">
+          <div class="swiper-slide gallery__slide gallery__slide--p">
+            <button class="gallery__card" type="button" data-gallery-open="6" data-full="assets/images/restaurant/gallery-glass-1200.webp" data-w="1134" data-h="1512">
+              <img src="assets/images/restaurant/gallery-glass-600.webp" width="600" height="800" alt="Приборы и бокалы на накрытом столе" loading="lazy" decoding="async">
             </button>
           </div>
           <div class="swiper-slide gallery__slide gallery__slide--l">
-            <button class="gallery__card" type="button" data-gallery-open="6" data-full="assets/images/gallery/tea-1600.webp" data-w="1600" data-h="1200">
+            <button class="gallery__card" type="button" data-gallery-open="7" data-full="assets/images/gallery/tea-1600.webp" data-w="1600" data-h="1200">
               <img src="assets/images/gallery/tea-800.webp" width="800" height="600" alt="Чай в армудах" loading="lazy" decoding="async">
             </button>
           </div>
-          <div class="swiper-slide gallery__slide gallery__slide--l">
-            <button class="gallery__card" type="button" data-gallery-open="7" data-full="assets/images/gallery/banquet-1600.webp" data-w="1600" data-h="1200">
-              <img src="assets/images/gallery/banquet-800.webp" width="800" height="600" alt="Накрытый банкетный стол" loading="lazy" decoding="async">
+          <div class="swiper-slide gallery__slide gallery__slide--p">
+            <button class="gallery__card" type="button" data-gallery-open="8" data-full="assets/images/gallery/khinkali-1600.webp" data-w="1200" data-h="1600">
+              <img src="assets/images/gallery/khinkali-800.webp" width="600" height="800" alt="Хинкали" loading="lazy" decoding="async">
             </button>
           </div>
           <div class="swiper-slide gallery__slide gallery__slide--p">
-            <button class="gallery__card" type="button" data-gallery-open="8" data-full="assets/images/gallery/cake-1600.webp" data-w="1200" data-h="1600">
+            <button class="gallery__card" type="button" data-gallery-open="9" data-full="assets/images/gallery/cake-1600.webp" data-w="1200" data-h="1600">
               <img src="assets/images/gallery/cake-800.webp" width="600" height="800" alt="Кусок шоколадного торта" loading="lazy" decoding="async">
-            </button>
-          </div>
-          <div class="swiper-slide gallery__slide gallery__slide--l">
-            <button class="gallery__card" type="button" data-gallery-open="9" data-full="assets/images/gallery/fire-1600.webp" data-w="1600" data-h="1200">
-              <img src="assets/images/gallery/fire-800.webp" width="800" height="600" alt="Огонь в мангале" loading="lazy" decoding="async">
             </button>
           </div>
         </div>
       </div>
+      <p class="gallery__more"><a class="about__link" href="gallery.html">Все фотографии ресторана</a></p>
     </section>
 
     <section class="contacts" id="contacts" aria-labelledby="contacts-title">
       <div class="contacts__text">
         <h2 class="contacts__title" id="contacts-title">Контакты</h2>
         <address class="contacts__address">
-          <span class="contacts__street">Горки-2, д.&nbsp;17</span>
-          <span class="contacts__region">Одинцовский городской округ, Московская область</span>
+          <span class="contacts__street">Рублёво-Успенское шоссе,&nbsp;17</span>
+          <span class="contacts__region">ТЦ&nbsp;«Перекрёсток», Горки-2</span>
         </address>
-        <!-- PLACEHOLDER: телефон, часы работы и мессенджеры добавить после подтверждения клиентом -->
+        <div class="contacts__facts">
+          <a class="contacts__phone" href="tel:+79014040919">+7&nbsp;(901)&nbsp;404-09-19</a>
+          <p>Пн–Чт 12:00–23:00, Пт–Сб 12:00–03:00</p>
+        </div>
         <div class="contacts__actions">
           <a class="btn btn--gold" href="https://yandex.ru/maps/?rtext=~55.723798%2C37.166008&amp;rtt=auto" target="_blank" rel="noopener" data-magnetic>Построить маршрут</a>
           <a class="about__link" href="#booking">Забронировать столик</a>
@@ -533,27 +541,27 @@
       <div class="contacts__map" data-contacts-map>
         <div class="contacts__stub">
           <img src="assets/brand/emblem-gold-320.webp" width="320" height="206" alt="" loading="lazy" decoding="async">
-          <p>Горки-2, д.&nbsp;17</p>
+          <p>Рублёво-Успенское шоссе,&nbsp;17</p>
           <button class="contacts__retry" type="button" id="loadMap" hidden>Повторить загрузку карты</button>
         </div>
-        <div class="map" id="map" role="region" aria-label="Карта: ресторан «Любовь и голуби», Горки-2, д. 17"
+        <div class="map" id="map" role="region" aria-label="Карта: ресторан «Любовь и голуби», Рублёво-Успенское шоссе, 17"
           data-lat="55.723798" data-lon="37.166008"
           data-title="Ресторан «Любовь и голуби»"
-          data-balloon="Ресторан «Любовь и голуби»&lt;br&gt;Горки-2, д. 17"></div>
+          data-balloon="Ресторан «Любовь и голуби»&lt;br&gt;Рублёво-Успенское шоссе, 17, ТЦ «Перекрёсток»"></div>
         <span class="contacts__curtain" aria-hidden="true"></span>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
-    <!-- PLACEHOLDER: телефон, почта, часы и мессенджеры временные — заменить данными клиента -->
+    <!-- Почты пока нет: добавить, когда заведут. Часы в воскресенье уточнить у клиента -->
     <div class="site-footer__main">
       <div class="site-footer__col site-footer__col--place">
         <p class="site-footer__label">Адрес</p>
-        <p class="site-footer__value"><a href="#contacts">Горки-2, д.&nbsp;17</a></p>
-        <p class="site-footer__note">Одинцовский городской округ, Московская&nbsp;область</p>
+        <p class="site-footer__value"><a href="contacts.html">Рублёво-Успенское<br>шоссе,&nbsp;17</a></p>
+        <p class="site-footer__note">ТЦ&nbsp;«Перекрёсток», Горки-2</p>
         <p class="site-footer__label">Часы работы</p>
-        <p class="site-footer__note">Ежедневно с&nbsp;12:00 до&nbsp;00:00</p>
+        <p class="site-footer__note">Пн–Чт с&nbsp;12:00 до&nbsp;23:00<br>Пт–Сб с&nbsp;12:00 до&nbsp;03:00</p>
       </div>
       <a class="site-footer__emblem" href="./" aria-label="Ресторан «Любовь и голуби», на главную">
         <img src="assets/brand/emblem-gold-320.webp"
@@ -562,22 +570,22 @@
       </a>
       <div class="site-footer__col site-footer__col--reach">
         <p class="site-footer__label">Бронь и вопросы</p>
-        <p class="site-footer__value"><a href="tel:+74950000000">+7&nbsp;(495)&nbsp;000-00-00</a></p>
-        <p class="site-footer__note"><a href="mailto:info@lyubov-i-golubi.ru">info@lyubov-i-golubi.ru</a></p>
+        <p class="site-footer__value"><a href="tel:+79014040919">+7&nbsp;(901)&nbsp;404-09-19</a></p>
         <ul class="site-footer__social" aria-label="Мессенджеры">
-          <li><a href="https://wa.me/74950000000" target="_blank" rel="noopener" aria-label="WhatsApp"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967c-.273-.099-.471-.148-.67.15c-.197.297-.767.966-.94 1.164c-.173.199-.347.223-.644.075c-.297-.15-1.255-.463-2.39-1.475c-.883-.788-1.48-1.761-1.653-2.059c-.173-.297-.018-.458.13-.606c.134-.133.298-.347.446-.52s.198-.298.298-.497c.099-.198.05-.371-.025-.52s-.669-1.612-.916-2.207c-.242-.579-.487-.5-.669-.51a13 13 0 0 0-.57-.01c-.198 0-.52.074-.792.372c-.272.297-1.04 1.016-1.04 2.479c0 1.462 1.065 2.875 1.213 3.074s2.096 3.2 5.077 4.487c.709.306 1.262.489 1.694.625c.712.227 1.36.195 1.871.118c.571-.085 1.758-.719 2.006-1.413s.248-1.289.173-1.413c-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.870 9.870 0 0 1-5.031-1.378l-.361-.214l-3.741.982l.998-3.648l-.235-.374a9.860 9.860 0 0 1-1.510-5.260c.001-5.450 4.436-9.884 9.888-9.884c2.640 0 5.122 1.030 6.988 2.898a9.820 9.820 0 0 1 2.893 6.994c-.003 5.450-4.437 9.884-9.885 9.884m8.413-18.297A11.820 11.820 0 0 0 12.050 0C5.495 0 .160 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.900 11.900 0 0 0 5.683 1.448h.005c6.554 0 11.890-5.335 11.893-11.893a11.820 11.820 0 0 0-3.480-8.413"/></svg></a></li>
-          <li><a href="https://t.me/+74950000000" target="_blank" rel="noopener" aria-label="Telegram"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12a12 12 0 0 0 12-12A12 12 0 0 0 12 0zm4.962 7.224c.1-.002.321.023.465.14a.5.5 0 0 1 .171.325c.016.093.036.306.02.472c-.18 1.898-.962 6.502-1.36 8.627c-.168.9-.499 1.201-.82 1.23c-.696.065-1.225-.46-1.9-.902c-1.056-.693-1.653-1.124-2.678-1.8c-1.185-.78-.417-1.21.258-1.91c.177-.184 3.247-2.977 3.307-3.230c.007-.032.014-.150-.056-.212s-.174-.041-.249-.024q-.159.037-5.061 3.345q-.720.495-1.302.480c-.428-.008-1.252-.241-1.865-.440c-.752-.245-1.349-.374-1.297-.789q.040-.324.893-.663q5.247-2.286 6.998-3.014c3.332-1.386 4.025-1.627 4.476-1.635"/></svg></a></li>
+          <li><a href="https://wa.me/79014040919" target="_blank" rel="noopener" aria-label="WhatsApp"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967c-.273-.099-.471-.148-.67.15c-.197.297-.767.966-.94 1.164c-.173.199-.347.223-.644.075c-.297-.15-1.255-.463-2.39-1.475c-.883-.788-1.48-1.761-1.653-2.059c-.173-.297-.018-.458.13-.606c.134-.133.298-.347.446-.52s.198-.298.298-.497c.099-.198.05-.371-.025-.52s-.669-1.612-.916-2.207c-.242-.579-.487-.5-.669-.51a13 13 0 0 0-.57-.01c-.198 0-.52.074-.792.372c-.272.297-1.04 1.016-1.04 2.479c0 1.462 1.065 2.875 1.213 3.074s2.096 3.2 5.077 4.487c.709.306 1.262.489 1.694.625c.712.227 1.36.195 1.871.118c.571-.085 1.758-.719 2.006-1.413s.248-1.289.173-1.413c-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.870 9.870 0 0 1-5.031-1.378l-.361-.214l-3.741.982l.998-3.648l-.235-.374a9.860 9.860 0 0 1-1.510-5.260c.001-5.450 4.436-9.884 9.888-9.884c2.640 0 5.122 1.030 6.988 2.898a9.820 9.820 0 0 1 2.893 6.994c-.003 5.450-4.437 9.884-9.885 9.884m8.413-18.297A11.820 11.820 0 0 0 12.050 0C5.495 0 .160 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.900 11.900 0 0 0 5.683 1.448h.005c6.554 0 11.890-5.335 11.893-11.893a11.820 11.820 0 0 0-3.480-8.413"/></svg></a></li>
+          <li><a href="https://t.me/+79014040919" target="_blank" rel="noopener" aria-label="Telegram"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12a12 12 0 0 0 12-12A12 12 0 0 0 12 0zm4.962 7.224c.1-.002.321.023.465.14a.5.5 0 0 1 .171.325c.016.093.036.306.02.472c-.18 1.898-.962 6.502-1.36 8.627c-.168.9-.499 1.201-.82 1.23c-.696.065-1.225-.46-1.9-.902c-1.056-.693-1.653-1.124-2.678-1.8c-1.185-.78-.417-1.21.258-1.91c.177-.184 3.247-2.977 3.307-3.230c.007-.032.014-.150-.056-.212s-.174-.041-.249-.024q-.159.037-5.061 3.345q-.720.495-1.302.480c-.428-.008-1.252-.241-1.865-.440c-.752-.245-1.349-.374-1.297-.789q.040-.324.893-.663q5.247-2.286 6.998-3.014c3.332-1.386 4.025-1.627 4.476-1.635"/></svg></a></li>
+          <!-- PLACEHOLDER: ссылку на MAX даст клиент: добавить href="…" target="_blank" rel="noopener" и убрать role и aria-disabled -->
+          <li><a role="link" aria-disabled="true" aria-label="MAX"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M12 2C6.200 2 2 6.300 2 12.200c0 4 .9 9.800 3.300 9.800 1.200 0 2.100-.9 2.900-1.800 1.200.9 2.600 1.500 4.100 1.500C17.800 21.700 22 17.400 22 12S17.700 2 12 2Zm.2 5a5 5 0 1 1-.2 10c-1 0-1.800-.3-2.600-.8-.5.600-1.200 1.100-1.600 1-.7-.3-.9-3-.8-5.200C7.200 9 9.200 7 12.200 7Z"/></svg></a></li>
         </ul>
       </div>
     </div>
     <nav class="site-footer__nav" aria-label="Навигация в подвале">
       <ul>
         <li><a href="menu.html">Меню</a></li>
-        <li><a href="halls.html">Залы и мероприятия</a></li>
-        <li><a href="delivery.html">Доставка</a></li>
-        <li><a href="#gallery">Фотогалерея</a></li>
-        <li><a href="#booking">Бронь столика</a></li>
-        <li><a href="#contacts">Контакты</a></li>
+        <li><a href="about.html">О&nbsp;ресторане</a></li>
+        <li><a href="halls.html">Залы и балкон</a></li>
+        <li><a href="gallery.html">Фотогалерея</a></li>
+        <li><a href="contacts.html">Контакты</a></li>
       </ul>
     </nav>
     <div class="site-footer__bottom">
@@ -605,9 +613,10 @@
   <script src="assets/vendor/ScrollTrigger.min.js" defer></script>
   <script src="assets/vendor/lenis.min.js" defer></script>
   <script src="assets/vendor/swiper/swiper-bundle.min.js" defer></script>
-  <script src="js/lead.js" defer></script>
-  <script src="js/main.js" defer></script>
-  <script src="js/map.js" defer></script>
-  <script src="js/gallery.js" defer></script>
+  <script src="js/lead.js?v=20261216f" defer></script>
+  <script src="js/main.js?v=20261216f" defer></script>
+  <script src="js/contact.js?v=20261216f" defer></script>
+  <script src="js/map.js?v=20261216f" defer></script>
+  <script src="js/gallery.js?v=20261216f" defer></script>
 </body>
 </html>

@@ -15,6 +15,7 @@
   });
 
   if (gsap && ScrollTrigger) gsap.registerPlugin(ScrollTrigger);
+  if (gsap) gsap.config({ nullTargetWarn: false }); // скрипт общий: на внутренних страницах нет части блоков главной
 
   /* ------------------------------------------------------------------
      Плавная прокрутка (по skill inertial-smooth-scroll)
@@ -121,61 +122,39 @@
   }
 
   /* ------------------------------------------------------------------
-     Слайдеры (разделы меню, залы): нативный scroll-snap + стрелки + перетаскивание мышью
+     Слайдеры (разделы меню, залы): Swiper, стрелки
      ------------------------------------------------------------------ */
+  // Swiper: перетаскивание мышью, свайп пальцем, горизонтальный жест на трекпаде.
+  // Ширина слайдов и отступы заданы в CSS. Без Swiper лента прокручивается нативно.
   document.querySelectorAll('[data-slider]').forEach(function (slider) {
-    var track = slider.querySelector('[data-slider-track]');
-    if (!track) return;
+    var el = slider.querySelector('[data-slider-swiper]');
     var prevBtn = slider.querySelector('[data-slider-prev]');
     var nextBtn = slider.querySelector('[data-slider-next]');
+    if (!el || !window.Swiper) return;
 
-    var step = function () {
-      var item = track.firstElementChild;
-      if (!item) return track.clientWidth;
-      return item.getBoundingClientRect().width + parseFloat(getComputedStyle(track).columnGap || 0);
-    };
-    var updateArrows = function () {
-      var max = track.scrollWidth - track.clientWidth - 2;
-      if (prevBtn) prevBtn.disabled = track.scrollLeft <= 2;
-      if (nextBtn) nextBtn.disabled = track.scrollLeft >= max;
-    };
-    var go = function (dir) {
-      track.scrollBy({ left: dir * step(), behavior: reduceMotion.matches ? 'auto' : 'smooth' });
-    };
-    if (prevBtn) prevBtn.addEventListener('click', function () { go(-1); });
-    if (nextBtn) nextBtn.addEventListener('click', function () { go(1); });
-    track.addEventListener('scroll', updateArrows, { passive: true });
-    window.addEventListener('resize', updateArrows);
-    updateArrows();
-
-    // Перетаскивание мышью (как у слайдеров референса). На тач-экранах работает нативный свайп.
-    var drag = null;
-    var moved = false;
-    track.addEventListener('pointerdown', function (e) {
-      if (e.pointerType !== 'mouse' || e.button !== 0) return;
-      drag = { x: e.clientX, left: track.scrollLeft };
-      moved = false;
+    var swiper = new window.Swiper(el, {
+      slidesPerView: 'auto',
+      speed: reduceMotion.matches ? 0 : 700,
+      grabCursor: true,
+      watchOverflow: true,
+      mousewheel: { enabled: true, forceToAxis: true },
+      navigation: { prevEl: prevBtn, nextEl: nextBtn, disabledClass: 'is-disabled' },
+      a11y: {
+        enabled: true,
+        slideRole: 'listitem',
+        prevSlideMessage: prevBtn ? prevBtn.textContent.trim() : '',
+        nextSlideMessage: nextBtn ? nextBtn.textContent.trim() : '',
+        slideLabelMessage: '{{index}} из {{slidesLength}}'
+      }
     });
-    window.addEventListener('pointermove', function (e) {
-      if (!drag) return;
-      var dx = e.clientX - drag.x;
-      if (!moved && Math.abs(dx) > 6) { moved = true; track.classList.add('is-dragging'); }
-      if (moved) track.scrollLeft = drag.left - dx;
-    });
-    window.addEventListener('pointerup', function () {
-      if (!drag) return;
-      drag = null;
-      if (!moved) return;
-      // отпускаем: возвращаем snap и доводим до ближайшего слайда
-      var s = step();
-      var target = Math.round(track.scrollLeft / s) * s;
-      track.classList.remove('is-dragging');
-      track.scrollTo({ left: target, behavior: reduceMotion.matches ? 'auto' : 'smooth' });
-    });
-    // после перетаскивания клик не должен открывать ссылку
-    track.addEventListener('click', function (e) {
-      if (moved) { e.preventDefault(); moved = false; }
-    }, true);
+    var syncArrows = function () {
+      if (prevBtn) prevBtn.disabled = swiper.isBeginning;
+      if (nextBtn) nextBtn.disabled = swiper.isEnd;
+    };
+    swiper.on('slideChange reachBeginning reachEnd fromEdge resize', syncArrows);
+    syncArrows();
+    // браузер не должен «утаскивать» ссылку или фото вместо прокрутки
+    el.addEventListener('dragstart', function (e) { e.preventDefault(); });
   });
 
   /* ------------------------------------------------------------------
@@ -291,11 +270,13 @@
     heroIntro = tl;
 
     // Фото чуть отстаёт при прокрутке — глубина без «качелей»
-    gsap.to('[data-hero-media]', {
-      yPercent: 8,
-      ease: 'none',
-      scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true }
-    });
+    if (document.querySelector('.hero')) {
+      gsap.to('[data-hero-media]', {
+        yPercent: 8,
+        ease: 'none',
+        scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true }
+      });
+    }
 
     /* Появление блоков при прокрутке: у каждого блока свой характер, один раз.
        Начальные состояния задаёт только GSAP, поэтому без JS и при reduced motion контент виден сразу. */
@@ -371,9 +352,25 @@
       gsap.timeline({ scrollTrigger: revealAt('.contacts', 'top 70%'), defaults: { ease: 'expo.out' } })
         .fromTo('.contacts__curtain', { scaleX: 1 }, { scaleX: 0, duration: 1.4, ease: 'power3.inOut' }, 0)
         .from('.contacts__title', { autoAlpha: 0, yPercent: 40, duration: 1.1 }, 0.1)
-        .from('.contacts__address > *', { autoAlpha: 0, y: 20, duration: 1, stagger: 0.1 }, 0.25)
+        .from('.contacts__address > *, .contacts__facts > *', { autoAlpha: 0, y: 20, duration: 1, stagger: 0.1 }, 0.25)
         .from('.contacts__actions > *', { autoAlpha: 0, y: 14, duration: 0.9, stagger: 0.08 }, 0.45);
     }
+
+    // Внутренние страницы: заголовок поднимается при загрузке, большое фото проявляется из увеличения
+    if (document.querySelector('[data-page-title]')) {
+      gsap.timeline({ defaults: { ease: 'expo.out' } })
+        .from('[data-page-title]', { autoAlpha: 0, yPercent: 30, duration: 1.1 }, 0)
+        .from('[data-page-fade]', { autoAlpha: 0, y: 14, duration: 1, stagger: 0.1 }, 0.15)
+        .from('[data-page-photo] img', { scale: 1.08, duration: 1.8 }, 0);
+    }
+    // Кухня: строки проявляются по мере чтения
+    gsap.utils.toArray('.kitchen__row').forEach(function (row) {
+      gsap.from(row, { autoAlpha: 0, x: -20, duration: 0.9, ease: 'expo.out', scrollTrigger: revealAt(row, 'top 90%') });
+    });
+    // Фото залов и мозаики: мягко проявляются при подходе
+    gsap.utils.toArray('[data-photo]').forEach(function (frame) {
+      gsap.from(frame, { autoAlpha: 0, duration: 0.8, ease: 'power2.out', scrollTrigger: revealAt(frame, 'top 92%') });
+    });
 
     // Подвал: эмблема проявляется из лёгкого уменьшения, остальное следом
     if (document.querySelector('.site-footer')) {

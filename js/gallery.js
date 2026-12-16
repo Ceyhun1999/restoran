@@ -1,9 +1,9 @@
-/* Фотогалерея: лента Swiper (без автопрокрутки) и просмотр фото в <dialog>.
+/* Фотогалерея: лента Swiper на главной и просмотр фото в <dialog> (главная и gallery.html).
    Swiper лежит локально: assets/vendor/swiper (14.5.0). */
 (function () {
   'use strict';
 
-  var section = document.querySelector('.gallery');
+  var section = document.querySelector('[data-gallery]');
   if (!section) return;
 
   var reduce = matchMedia('(prefers-reduced-motion: reduce)');
@@ -11,13 +11,14 @@
 
   /* ---------- Лента ---------- */
   var swiper = null;
-  if (window.Swiper) {
+  if (window.Swiper && document.getElementById('gallery-swiper')) {
     swiper = new window.Swiper('#gallery-swiper', {
       slidesPerView: 'auto',
       spaceBetween: 16,
       speed: reduce.matches ? 0 : 700,
       grabCursor: true,
       watchOverflow: true,
+      mousewheel: { enabled: true, forceToAxis: true },
       keyboard: { enabled: true, onlyInViewport: true },
       navigation: {
         prevEl: section.querySelector('[data-gallery-prev]'),
