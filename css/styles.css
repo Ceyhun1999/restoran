@@ -1043,7 +1043,13 @@ a, button { -webkit-tap-highlight-color: rgb(220 188 134 / 0.2); }
 .lead-form__foot { display: grid; gap: 10px; margin-top: 2px; }
 .lead-form__foot .btn { width: 100%; }
 .lead-form__foot .btn[aria-busy="true"] { cursor: progress; opacity: 0.75; }
+.lead-form__status a { color: inherit; white-space: nowrap; text-underline-offset: 3px; }
 .lead-form__status { margin: 0; color: #a63a26; line-height: 1.45; text-align: center; }
+/* Сообщение об ошибке отправки — отдельной строкой на всю ширину, под согласием и кнопкой */
+@media (min-width: 768px) {
+  .lead-form__foot { display: contents; }
+  .lead-form__status { grid-column: 1 / -1; margin-top: -10px; text-align: right; }
+}
 
 .btn--outline { background: transparent; border-color: rgb(42 33 27 / 0.35); color: var(--ink); }
 .btn--outline:hover { border-color: var(--ink); }
@@ -1055,6 +1061,80 @@ a, button { -webkit-tap-highlight-color: rgb(220 188 134 / 0.2); }
   font: 400 clamp(1.75rem, 2.6vw, 2.25rem)/1.15 var(--font-display);
 }
 .lead-success__text { max-width: 32ch; margin: 0 auto 28px; color: rgb(42 33 27 / 0.75); font-size: 1.0625rem; }
+
+/* Модальное окно брони (js/booking-modal.js): та же карточка поверх страницы.
+   Сам <dialog> — прокручиваемая область на весь экран, чтобы рамка карточки оставалась целой */
+.booking-modal {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  padding: clamp(12px, 3vw, 32px);
+  border: 0;
+  background: transparent;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  opacity: 0;
+  transition: opacity 0.16s ease-in, display 0.16s allow-discrete, overlay 0.16s allow-discrete;
+}
+.booking-modal[open] { display: grid; opacity: 1; transition-duration: 0.24s; transition-timing-function: ease-out; }
+.booking-modal::backdrop {
+  background: rgb(42 33 27 / 0.5);
+  opacity: 0;
+  transition: opacity 0.16s ease-in, display 0.16s allow-discrete, overlay 0.16s allow-discrete;
+}
+.booking-modal[open]::backdrop { opacity: 1; transition-duration: 0.24s; }
+.booking-modal__card {
+  width: min(100%, 780px);
+  margin: auto;
+  padding-top: clamp(26px, 3vw, 36px);
+  transform: translateY(12px);
+  transition: transform 0.16s ease-in;
+}
+.booking-modal[open] .booking-modal__card { transform: none; transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1); }
+@starting-style {
+  .booking-modal[open],
+  .booking-modal[open]::backdrop { opacity: 0; }
+  .booking-modal[open] .booking-modal__card { transform: translateY(20px); }
+}
+.booking-modal__title {
+  margin: 0 42px 8px 0;
+  font: 400 clamp(1.75rem, 3vw, 2.25rem)/1.15 var(--font-display);
+}
+.booking-modal__title:focus { outline: none; } /* фокус ставит скрипт, с клавиатуры сюда не попасть */
+/* После отправки заголовком окна служит «Заявка отправлена» */
+.booking-modal__card:has(.lead-success:not([hidden])) .booking-modal__title { display: none; }
+.booking-modal .lead-success { padding-top: 40px; } /* место под крестик */
+.booking-modal__note { max-width: 46ch; margin: 0 0 4px; color: rgb(42 33 27 / 0.75); line-height: 1.5; }
+.booking-modal__close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--gold-deep);
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: color 0.2s;
+}
+.booking-modal__close:hover { color: var(--ink); }
+.booking-modal__close:focus-visible { outline: 2px solid var(--gold-deep); outline-offset: -6px; }
+@media (pointer: coarse) {
+  html:has(.booking-modal[open]) { overflow: hidden; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .booking-modal__card,
+  .booking-modal[open] .booking-modal__card { transform: none; transition: none; }
+}
 
 /* Пока анимация не стартовала, элементы первого экрана скрыты (страховка 3 с в <head>) */
 .anim-pending .hero__content,

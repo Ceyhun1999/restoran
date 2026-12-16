@@ -182,7 +182,7 @@ var LEAD_ENDPOINT = null;
         if (moreBox) moreBox.hidden = true;
         syncQuick();
       }).catch(function () {
-        status.textContent = 'Не удалось отправить заявку. Проверьте интернет и попробуйте ещё раз.';
+        status.innerHTML = 'Не удалось отправить заявку. Попробуйте ещё раз или позвоните: <a href="tel:+79014040919">+7&nbsp;(901)&nbsp;404-09-19</a>';
         status.hidden = false;
       }).then(function () {
         sending = false;
