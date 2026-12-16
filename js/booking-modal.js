@@ -18,7 +18,7 @@
     '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>',
     '</button>',
     '<form class="lead-form" data-lead-form="booking" novalidate>',
-    '<p class="booking-modal__note">Оставьте заявку, администратор перезвонит и&nbsp;подтвердит бронь.</p>',
+    '<p class="booking-modal__note">Перезвоним и&nbsp;подтвердим бронь.</p>',
     '<div class="lead-form__row lead-form__row--visit">',
     '<div class="field field--date">',
     '<label for="bm-date">Дата</label>',

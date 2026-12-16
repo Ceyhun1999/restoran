@@ -913,18 +913,20 @@ a, button { -webkit-tap-highlight-color: rgb(220 188 134 / 0.2); }
   border-radius: 2px;
   pointer-events: none;
 }
-.lead-form { display: grid; gap: 14px; }
+.lead-form { display: grid; gap: 20px; }
 .lead-form[hidden] { display: none; } /* иначе display: grid показывает форму после отправки */
-.lead-form__row { display: grid; grid-template-columns: 1.3fr 1fr; gap: 14px 16px; }
-.lead-form__row--guest { grid-template-columns: 1fr 1.2fr; }
+.lead-form__row { display: grid; grid-template-columns: 1.3fr 1fr; gap: 20px 16px; }
+.lead-form__row--guest { grid-template-columns: 1fr 1.45fr; }
 .field--guests,
 .field--comment { grid-column: 1 / -1; }
 .lead-form__end { display: grid; gap: 14px; }
 @media (min-width: 768px) {
-  .lead-form { gap: 22px; }
-  .lead-form__row { column-gap: 22px; }
-  .lead-form__row--visit { grid-template-columns: 1.5fr 1fr auto; }
-  .lead-form__row--guest { grid-template-columns: 1fr 1fr 1.5fr; }
+  .lead-form { gap: 26px; }
+  .lead-form__row { column-gap: 24px; }
+  .lead-form__row--visit { grid-template-columns: 1.7fr 1fr auto; }
+  .lead-form__row--visit .chips { gap: 4px; padding-top: 0; }
+  .lead-form__row--visit .chip > span { min-width: 38px; min-height: 48px; padding: 0 6px; }
+  .lead-form__row--guest { grid-template-columns: 1fr 1.35fr 290px; } /* 290px — ширина ряда чипов над «Пожеланиями» */
   .field--guests,
   .field--comment { grid-column: auto; }
   .lead-form__end { grid-template-columns: 1fr auto; align-items: center; gap: 28px; }
@@ -934,39 +936,41 @@ a, button { -webkit-tap-highlight-color: rgb(220 188 134 / 0.2); }
 .field > label,
 .field > legend {
   display: block;
-  margin-bottom: 6px;
+  margin-bottom: 8px;
   padding: 0;
   font-size: 0.875rem;
-  color: rgb(42 33 27 / 0.62);
+  line-height: 1.4;
+  color: rgb(42 33 27 / 0.72);
 }
 .field__opt { color: rgb(42 33 27 / 0.42); }
-/* Поля — тонкая линия снизу, без коробок */
+/* Поля в рамке, как чипы гостей: с одними линиями соседние поля сливались (замечание пользователя) */
 .field input:not([type="checkbox"]):not([type="radio"]),
 .field textarea {
   display: block;
   width: 100%;
-  min-height: 46px;
-  padding: 10px 0 9px;
-  border: 0;
-  border-bottom: 1px solid rgb(42 33 27 / 0.28);
-  border-radius: 0;
+  min-width: 0;
+  height: 48px;
+  min-height: 48px;
+  padding: 11px 12px;
+  border: 1px solid rgb(42 33 27 / 0.28);
+  border-radius: 2px;
   background: transparent;
   color: var(--ink);
   font: 400 1rem/1.4 var(--font-text); /* 16px: iOS не масштабирует страницу при фокусе */
   transition: border-color 0.2s, box-shadow 0.2s;
 }
-.field textarea { min-height: 46px; resize: vertical; }
+.field textarea { resize: vertical; }
 .field input::placeholder,
 .field textarea::placeholder { color: rgb(42 33 27 / 0.36); }
 .field input:not([type="checkbox"]):not([type="radio"]):hover,
-.field textarea:hover { border-bottom-color: rgb(42 33 27 / 0.55); }
+.field textarea:hover { border-color: rgb(42 33 27 / 0.55); }
 .field input:not([type="checkbox"]):not([type="radio"]):focus-visible,
 .field textarea:focus-visible {
   outline: none;
-  border-bottom-color: var(--gold);
-  box-shadow: 0 1px 0 0 var(--gold);
+  border-color: var(--gold-deep);
+  box-shadow: 0 0 0 1px var(--gold-deep);
 }
-.field [aria-invalid="true"] { border-bottom-color: #b5432f !important; }
+.field [aria-invalid="true"] { border-color: #b5432f !important; }
 .field__error {
   margin: 6px 0 0;
   color: #a63a26;
@@ -976,7 +980,7 @@ a, button { -webkit-tap-highlight-color: rgb(220 188 134 / 0.2); }
 
 /* Быстрые кнопки «Сегодня / Завтра» в строке с подписью «Дата» */
 .field--date { position: relative; }
-.field__quick { position: absolute; top: -3px; right: 0; display: flex; gap: 10px; }
+.field__quick { position: absolute; top: -3px; right: 0; display: flex; gap: 12px; }
 .field__quick .chip--sm {
   min-width: 0;
   min-height: 26px;
@@ -991,6 +995,7 @@ a, button { -webkit-tap-highlight-color: rgb(220 188 134 / 0.2); }
 }
 .field__quick .chip--sm:hover,
 .field__quick .chip--sm.is-active { color: var(--ink); text-decoration-color: currentColor; }
+.field__quick .chip--btn.chip--sm.is-active { background: none; text-decoration-thickness: 2px; }
 @media (max-width: 359.98px) {
   .lead-form__row { grid-template-columns: 1fr; }
 }
@@ -1128,6 +1133,36 @@ a, button { -webkit-tap-highlight-color: rgb(220 188 134 / 0.2); }
 }
 .booking-modal__close:hover { color: var(--ink); }
 .booking-modal__close:focus-visible { outline: 2px solid var(--gold-deep); outline-offset: -6px; }
+/* Телефон: вся форма помещается в один экран вместе с панелями браузера (около 550px) */
+@media (max-width: 767.98px) {
+  .booking-modal { padding: 8px; }
+  .booking-modal__card { padding: 18px 18px 20px; }
+  .booking-modal__title { margin-bottom: 2px; font-size: 1.5rem; }
+  .booking-modal__close { top: 8px; right: 8px; }
+  .booking-modal__note { margin: 0; font-size: 0.875rem; line-height: 1.4; }
+  /* отступ между рядами зависит от высоты экрана: на высоком телефоне просторнее */
+  .booking-modal { --row-gap: clamp(12px, 2.5vh, 24px); }
+  @supports (height: 1dvh) { .booking-modal { --row-gap: clamp(12px, 2.5dvh, 24px); } }
+  .booking-modal .lead-form { gap: var(--row-gap); }
+  .booking-modal .lead-form__row { gap: var(--row-gap) 14px; }
+  .booking-modal .lead-form__row--visit { grid-template-columns: 1.5fr 1fr; }
+  .booking-modal .lead-form__row--guest { grid-template-columns: 1fr 1.6fr; }
+  .booking-modal .field > label:not(.check),
+  .booking-modal .field > legend { margin-bottom: 4px; font-size: 0.8125rem; }
+  .booking-modal .field input:not([type="checkbox"]):not([type="radio"]),
+  .booking-modal .field textarea { height: 44px; min-height: 44px; padding: 9px 10px; }
+  .booking-modal .field textarea { resize: none; }
+  .booking-modal .chips { flex-wrap: nowrap; gap: 5px; padding-top: 0; }
+  .booking-modal .chips .chip { flex: 1; }
+  .booking-modal .chips .chip > span { width: 100%; min-width: 0; min-height: 40px; padding: 0; }
+  .booking-modal .lead-form__end { gap: var(--row-gap); }
+  .booking-modal .field > label.check { gap: 10px; font-size: 0.8125rem; line-height: 1.4; }
+  .booking-modal .lead-form__foot .btn { min-height: 48px; padding-block: 12px; }
+}
+@media (max-width: 359.98px) {
+  .booking-modal .field__quick { gap: 7px; }
+  .booking-modal .field__quick .chip--sm { font-size: 0.75rem; }
+}
 @media (pointer: coarse) {
   html:has(.booking-modal[open]) { overflow: hidden; }
 }

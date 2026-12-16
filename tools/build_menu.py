@@ -1,7 +1,6 @@
 #!/usr/bin/env python3
 """Собирает разделы меню из data/menu.txt и фото из data/menu-photos.txt в menu.html
-(между метками MENU-NAV, MENU-LIST и MENU-CREDITS). Затем из menu.html целиком делает menu-list.html:
-то же меню списком без фото. menu-list.html вручную не править.
+(между метками MENU-NAV, MENU-LIST и MENU-CREDITS).
 Запуск из корня проекта: python3 tools/build_menu.py. Сторонние библиотеки не нужны."""
 import html, pathlib, re, sys
 
@@ -74,11 +73,11 @@ def card(item, photo):
             f'<div class="dish__options">{options_html(item)}</div></div></li>\n')
 
 
-def render(cats, photos, list_only=LIST_ONLY):
+def render(cats, photos):
     nav = ''.join(f'          <li><a href="#{c["id"]}">{esc(c["title"])}</a></li>\n' for c in cats)
     out, used = [], []
     for c in cats:
-        cards = c['id'] not in list_only
+        cards = c['id'] not in LIST_ONLY
         out.append(f'        <section class="dishes" id="{c["id"]}" aria-labelledby="{c["id"]}-title">\n'
                    f'          <h2 class="dishes__title" id="{c["id"]}-title">{esc(c["title"])}</h2>\n')
         if c['id'] == 'wine':
@@ -100,24 +99,6 @@ def render(cats, photos, list_only=LIST_ONLY):
     return nav, ''.join(out), credits
 
 
-def swap(text, pattern, new):
-    text, n = re.subn(pattern, lambda m: new, text, flags=re.S)
-    if n != 1:
-        sys.exit(f'menu-list.html: ожидалось одно совпадение, найдено {n}: {pattern}')
-    return text
-
-
-def list_page(text, cats):
-    """Вариант меню без фото: та же страница, все разделы списком."""
-    body = render(cats, {}, {c['id'] for c in cats})[1]
-    text = swap(text, r'(?<=<!-- MENU-LIST -->\n).*?(?=[ \t]*<!-- /MENU-LIST -->)', body)
-    text = swap(text, r'\n *<details class="menu-page__credits">.*?</details>', '')
-    text = swap(text, r'  <link rel="preconnect" href="https://live[^\n]*\n  <link rel="preconnect" href="https://upload[^\n]*\n',
-                '  <link rel="canonical" href="menu.html">\n')
-    text = swap(text, r'<a href="menu.html" aria-current="page">С&nbsp;фото</a>', '<a href="menu.html">С&nbsp;фото</a>')
-    return swap(text, r'<a href="menu-list.html">', '<a href="menu-list.html" aria-current="page">')
-
-
 def main():
     cats = parse((ROOT / 'data/menu.txt').read_text(encoding='utf-8'))
     photos = parse_photos((ROOT / 'data/menu-photos.txt').read_text(encoding='utf-8'))
@@ -131,7 +112,6 @@ def main():
         if n != 1:
             sys.exit(f'menu.html: не найдены метки {name}')
     page.write_text(text, encoding='utf-8')
-    (ROOT / 'menu-list.html').write_text(list_page(text, cats), encoding='utf-8')
     print(f'Разделов: {len(cats)}, позиций: {sum(len(g["items"]) for c in cats for g in c["groups"])}')
 
 

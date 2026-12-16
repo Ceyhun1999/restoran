@@ -92,6 +92,7 @@
 .zone__wide, .zone__side { aspect-ratio: 3 / 2; }
 .zone--second { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding-bottom: clamp(48px, 7vw, 104px); background: var(--beige); }
 .zone--second .zone__text, .zone--second .zone__wide { grid-column: 1 / -1; }
+.zone .zone__cap { margin: 0 0 14px; font: 400 clamp(1.25rem, 1.7vw, 1.5rem)/1.3 var(--font-display); color: var(--gold-deep); }
 .zone--second .zone__text { padding-top: clamp(56px, 7vw, 104px); }
 .zone__tall { aspect-ratio: 3 / 4; }
 .zone--second .zone__tall { margin-left: var(--gutter); }
@@ -215,10 +216,6 @@
 .menu-page__head { padding: clamp(36px, 5vw, 72px) var(--gutter) clamp(24px, 3vw, 44px); }
 .menu-page__lead { margin: 14px 0 0; font: 400 clamp(1.125rem, 1.6vw, 1.5rem)/1.35 var(--font-display); color: var(--gold-deep); }
 
-.menu-view { display: flex; gap: 28px; margin-top: clamp(14px, 1.6vw, 22px); }
-.menu-view a { display: inline-flex; align-items: center; min-height: 44px; color: rgb(42 33 27 / 0.72); text-decoration: none; text-underline-offset: 7px; }
-.menu-view a:hover { color: var(--ink); }
-.menu-view a[aria-current] { color: var(--ink); font-weight: 500; text-decoration: underline 2px var(--gold); }
 
 /* Телефон и планшет: лента разделов прилипает под шапкой */
 .menu-page__nav { position: sticky; top: var(--header-h); z-index: 20; background: var(--milk); border-bottom: 1px solid rgb(185 138 78 / 0.3); }
@@ -350,7 +347,7 @@
   .dishes__list { columns: 2; column-gap: clamp(48px, 5vw, 80px); }
 }
 @media print {
-  .site-header, .menu-page__nav, .menu-view, .page-end, .site-footer { display: none !important; }
+  .site-header, .menu-page__nav, .page-end, .site-footer { display: none !important; }
   .inner main { padding-top: 0; }
   .menu-page { display: block; }
 }
